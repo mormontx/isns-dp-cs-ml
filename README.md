@@ -145,15 +145,14 @@ performance claims.
 
 ## Before the interview — fill these in
 
-The site is honest about what it does not know, so four placeholders are left for
+The site is honest about what it does not know, so three placeholders are left for
 you to complete before the interview:
 
 1. `interview.html` contains three `[[...]]` placeholders — what you are moving
    towards, your IA example, and your DP experience. All three must be replaced with
    real evidence before the interview.
-2. `print.html` contains the placeholder URL `https://USERNAME.github.io/isns-dp-cs-ml/`,
-   which must be replaced with the real published URL (or deleted if printing
-   locally).
+2. `print.html` already points at the live site URL
+   `https://mormontx.github.io/isns-dp-cs-ml/`.
 
 ---
 
