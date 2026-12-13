@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <title>The computational node — From one node to a network</title>
+  <meta name="description" content="One computational node is pure arithmetic: a weighted sum plus a bias passed through a nonlinearity. Every number is inspectable, and every weight is yours to change.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html" aria-current="page">The node</a><a href="learning.html">Learning</a><a href="xor.html">Falsification</a><a href="network.html">The network</a><a href="science.html">The science</a><a href="interview.html">Runbook</a></nav></div></header>
+
+  <main>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Simulation 1 of 4</p>
+        <h1>The computational node</h1>
+        <p class="lede">A node is nothing but arithmetic: a weighted sum of its inputs, plus a bias, passed through a nonlinearity. Every number is on screen — and every number is yours to change.</p>
+      </header>
+
+      <div class="sim-layout">
+        <div class="sim-stage">
+          <canvas id="node-canvas" style="display:block;width:100%;height:400px;" aria-label="Scatter plot of two clusters with the node's decision boundary"></canvas>
+          <p class="sr-only" id="node-point-source">Reading the class-1 centroid as the probe point.</p>
+          <div class="readout" id="node-readout" aria-live="polite" aria-atomic="true"></div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="control">
+            <label for="node-w1">w₁</label>
+            <input type="range" id="node-w1" min="-2" max="2" step="0.01" value="0.80">
+            <span class="control-value" id="node-w1-value">0.80</span>
+          </div>
+          <div class="control">
+            <label for="node-w2">w₂</label>
+            <input type="range" id="node-w2" min="-2" max="2" step="0.01" value="-0.60">
+            <span class="control-value" id="node-w2-value">−0.60</span>
+          </div>
+          <div class="control">
+            <label for="node-b">bias b</label>
+            <input type="range" id="node-b" min="-2" max="2" step="0.01" value="0.00">
+            <span class="control-value" id="node-b-value">0.00</span>
+          </div>
+          <div class="control">
+            <label for="node-act">Activation</label>
+            <select id="node-act">
+              <option value="sigmoid" selected>Sigmoid</option>
+              <option value="relu">ReLU</option>
+              <option value="tanh">Tanh</option>
+              <option value="step">Step</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="node-show-boundary">Show boundary</label>
+            <input type="checkbox" id="node-show-boundary" checked>
+          </div>
+          <div class="control">
+            <button type="button" class="btn btn-primary" id="node-reset">Reset weights</button>
+          </div>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <canvas id="node-act-canvas" style="display:block;width:240px;height:150px;" aria-label="Curve of the selected activation function with the current z marked"></canvas>
+        <figcaption>The <span id="node-act-name">sigmoid</span> is the node's only nonlinear part — the decision curve bends only because of it. The plot shows that bend (a against z) with the current z marked; the straight boundary on the stage is simply the set of points where z = 0.</figcaption>
+      </figure>
+
+      <div class="note-grid">
+        <div class="note">
+          <h2>What you're seeing</h2>
+          <p>The decision boundary is the set of points where z = 0 — for the sigmoid (and the step) that is exactly where the output crosses its 0.5 decision threshold. Changing a weight rotates the line; changing the bias translates it. Drag the sliders and watch the line obey.</p>
+        </div>
+        <div class="note">
+          <h2>The science</h2>
+          <p>These three numbers — w₁, w₂ and b — are a complete hypothesis about how to classify this data. State it before you test it: which side of the line will each blob fall on? Then move the sliders and read the prediction back.</p>
+        </div>
+        <div class="note">
+          <h2>Try this</h2>
+          <p>Set <span class="kbd">Activation</span> to <span class="kbd">Step</span> and note the boundary is unchanged — the step flips at the same z = 0. Then set w₁, w₂ and b all to 0: z is 0 everywhere, so every point gets the same output and predicts the same class. The node has gone blind to its inputs.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>Predict first</summary>
+        <p><strong>If you double w₁ and leave everything else alone, what happens to the boundary?</strong></p>
+        <p>It rotates rather than slides. The pair (w₁, w₂) sets the boundary's direction, and doubling one of them changes that direction, so the line swings. When b = 0 the boundary passes through the origin, so it pivots about the origin; when b ≠ 0 it pivots about the point (0, −b/w₂) where the old and new lines cross — and the boundary's distance from the origin changes at the same time.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>Topic references follow the IB Diploma Programme Computer Science guide (first assessment 2027), Theme A — Concepts of computer science, topic A4 Machine Learning. Always check the current published guide for the authoritative wording and assessment requirements.</p><p>This is a teaching artefact built for a live demonstration. It is not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+
+  <script src="assets/js/mlkit.js"></script>
+  <script src="assets/js/sim-node.js"></script>
+</body>
+</html>

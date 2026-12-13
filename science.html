@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <title>The science — From one node to a network</title>
+  <meta name="description" content="Why machine learning belongs in Group 4: a node is a hypothesis, training is an experiment, loss is an instrument reading, and XOR is a falsification of a model class.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html">The node</a><a href="learning.html">Learning</a><a href="xor.html">Falsification</a><a href="network.html">The network</a><a href="science.html" aria-current="page">The science</a><a href="interview.html">Runbook</a></nav></div></header>
+
+<main class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">The science</p>
+    <h1>Why this belongs in Group 4</h1>
+    <p class="lede">Machine learning is often taught as a tool. It is better taught as a discipline with hypotheses, instruments, and results that can defeat you.</p>
+  </header>
+
+  <section>
+    <h2>A claim that forbids something</h2>
+    <p>A scientific statement earns its status by ruling something out. "All swans are white" is a claim only because a single black swan would finish it; "it might rain tomorrow" is not a claim, because no weather can refute it. A machine-learning model is at its most scientific when it, too, forbids something. A single node with a sigmoid output embodies a precise prohibition: it can draw only one straight boundary through its input space. If the classes can be separated by a straight line, it must find that line. If they cannot, it must fail — not slowly, not ambiguously, but by settling at a loss that refuses to fall below chance.</p>
+    <p>That is the entire purpose of <a href="xor.html">the XOR page</a>. XOR is not a curiosity wheeled out for its own sake; it is a deliberate falsification. The claim "a single node can separate any binary classification" forbids XOR from succeeding. XOR, as it happens, cannot be separated by a straight line. The claim is therefore false — and that is a <em>good</em> outcome. It arrives in about ninety seconds, read directly off a number on the screen, with no authority invoked and no room to argue. The student watches the model try, watches the loss plateau near chance, and reads the verdict straight off the instrument. A result that can defeat you is worth more than a result that can only agree with you.</p>
+  </section>
+
+  <section>
+    <h2>The loop</h2>
+    <p>Every experiment on the site runs the same loop, whether or not the student notices it: state a hypothesis, predict an observation, measure what actually happens, compare the two, and revise. The loop is the scientific method without the ceremony. Each stage corresponds to a concrete action the student takes in the browser.</p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Stage</th>
+            <th scope="col">What you do</th>
+            <th scope="col">What you see</th>
+            <th scope="col">What it means</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">State the hypothesis</th>
+            <td>Choose one node with a sigmoid output</td>
+            <td>The model class: weighted sum, bias, squashing nonlinearity</td>
+            <td>You have committed to a claim about how inputs map to outputs</td>
+          </tr>
+          <tr>
+            <th scope="row">Predict</th>
+            <td>Assert that a straight boundary will separate the classes</td>
+            <td>The only boundary the node is permitted to draw</td>
+            <td>The hypothesis now forbids some outcomes, so it is testable</td>
+          </tr>
+          <tr>
+            <th scope="row">Measure</th>
+            <td>Train the node on the two-cluster dataset</td>
+            <td>Loss falls steadily towards zero</td>
+            <td>The instrument agrees with the prediction, within this regime</td>
+          </tr>
+          <tr>
+            <th scope="row">Discrepancy</th>
+            <td>Run the same node on XOR</td>
+            <td>Loss plateaus near chance and will not fall</td>
+            <td>A whole model class has been falsified, not a particular set of weights</td>
+          </tr>
+          <tr>
+            <th scope="row">Revise</th>
+            <td>Add one hidden layer</td>
+            <td>A boundary that can bend now separates XOR</td>
+            <td>You have revised the model, not patched the old one</td>
+          </tr>
+          <tr>
+            <th scope="row">Re-measure</th>
+            <td>Train the small network on XOR</td>
+            <td>Loss falls below 0.05</td>
+            <td>The revised hypothesis survives this test</td>
+          </tr>
+          <tr>
+            <th scope="row">Interrogate</th>
+            <td>Vary the learning rate; hold out a test set</td>
+            <td>Instability at high rates; an honest measure of generalisation</td>
+            <td>You are probing the method's stability and guarding against confounds</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Variables</h2>
+    <p>If the loop is the method, the variables are its controls. An experiment in which nothing is deliberately held fixed cannot be reproduced, and an experiment that cannot be reproduced is an anecdote. Each simulation on the site — <a href="node.html">the node</a>, <a href="learning.html">learning</a>, <a href="xor.html">falsification</a>, and <a href="network.html">the network</a> — is therefore treated as an experiment with named variables, even though the apparatus is a few dozen lines of code.</p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Variable</th>
+            <th scope="col">The node</th>
+            <th scope="col">Learning</th>
+            <th scope="col">Falsification (XOR)</th>
+            <th scope="col">The network</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Independent</th>
+            <td>Learning rate, initialisation seed</td>
+            <td>Learning rate, number of epochs</td>
+            <td>Learning rate, initialisation seed</td>
+            <td>Learning rate, number of hidden nodes, activation function, epochs</td>
+          </tr>
+          <tr>
+            <th scope="row">Dependent</th>
+            <td>Training loss, decision boundary</td>
+            <td>Training loss over epochs</td>
+            <td>Training loss plateau, accuracy</td>
+            <td>Training loss, test loss, decision-boundary geometry</td>
+          </tr>
+          <tr>
+            <th scope="row">Controlled</th>
+            <td>Dataset (two clusters), sigmoid, epochs, order of examples</td>
+            <td>Dataset, architecture, order of examples</td>
+            <td>Dataset (XOR), architecture (single node), epochs</td>
+            <td>Dataset, seed where compared, epochs, order of examples</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The seed deserves a sentence of its own. It sets the initial weights, which decide which of many equivalent solutions a run happens to find. Left uncontrolled, it turns "it worked" into a non-result: you could not say whether the success came from the model or from a lucky draw. In a demonstration, fixing the seed makes the run reproducible, so a colleague — or the student at the next desk — sees the same numbers you saw. In an investigation, running several seeds and reporting the spread turns luck into a measurement.</p>
+  </section>
+
+  <section>
+    <h2>The physics analogy</h2>
+    <p>The physics teacher along the corridor works with the same intellectual structure, which is exactly why this subject sits beside physics in Group 4 rather than beside office software. A linear model is like a linear law: valid within a regime, wrong outside it. Ohm's law describes a resistor until it melts; the single node separates linearly separable data until you hand it XOR. Neither failure shames the law or the node — it locates the edge of the regime. A hidden layer is the computational equivalent of adding a nonlinear term to an equation: a richer model class, not a fudge appended to rescue a bad result. And the learning rate is a stability parameter in the strict sense — raise it past the point where an update overshoots the minimum and the loss diverges, exactly as an over-driven feedback system oscillates out of control. Regime, nonlinearity, stability: the same vocabulary does the work in both rooms.</p>
+  </section>
+
+  <section class="callout callout-warn">
+    <h2>What would make this bad science</h2>
+    <p>A demonstration is easy to make look good. Here is how this one could mislead, named plainly — because naming your own weaknesses is what distinguishes a scientist from a salesperson.</p>
+    <ul>
+      <li><strong>A single seed.</strong> One lucky initialisation, reported as if it were the method's performance.</li>
+      <li><strong>No held-out set on the first three simulations.</strong> Training loss measures fit, not generalisation; without held-out data, "learned" and "memorised" are indistinguishable.</li>
+      <li><strong>Synthetic data that is cleaner than reality.</strong> Real data has noise, missing values, and correlated features that toy datasets do not.</li>
+      <li><strong>Accuracy as the headline metric.</strong> With imbalanced classes, a model that always predicts the majority class looks accurate and learns nothing.</li>
+      <li><strong>Reporting the best run.</strong> Selecting the run that worked and ignoring the mean of several turns luck into a conclusion.</li>
+    </ul>
+    <p>The honest reading is therefore modest: the site demonstrates <em>mechanism</em>, not performance. The small scale is deliberate, so that every weight, every loss value, and every boundary is a number a student can inspect rather than a black box they must trust.</p>
+  </section>
+
+  <section>
+    <h2>Where a student goes next (IA)</h2>
+    <p>The distance from demonstration to investigation is mostly a matter of measurement design. The same four simulations become a genuine study the moment the question is phrased so that data can answer it. The useful form is: <em>to what extent does [architecture] learn [task] under [constraint]?</em> — for example, <em>to what extent does adding one hidden layer improve learning on XOR at a matched epoch budget?</em></p>
+    <p>The comparison is then controlled: the single node and the one-hidden-layer network are trained on the same dataset, with the same seed, the same learning rate, and the same number of epochs, and the only thing that differs is the architecture. The data to record are the training-loss curve, the decision boundary, and the held-out accuracy for each model. Run each configuration five times with different seeds and report the mean and the range: the best run is an anecdote, the spread is a measurement. Reserve one held-out set before any training begins, and keep the preprocessing pipeline identical for every run, so that any difference in the results can be attributed to the architecture rather than to a change in the apparatus. The evaluation section then has to admit the boundaries of the study: synthetic data cleaner than reality, a metric chosen for convenience rather than consequence, and a seed spread that shows how much of the result is luck.</p>
+  </section>
+
+  <section>
+    <h2>Computational thinking as scientific thinking</h2>
+    <p>This is why the subject is a science and not a branch of office IT. Abstraction is a hypothesis about what can be ignored; decomposition is experimental design, the decision about which variables to separate and which to hold fixed; the algorithm is the apparatus through which the data must pass. When a student fits a node to data, watches the loss fall or refuse to fall, and revises the model rather than the excuse, they are doing what every Group 4 subject teaches in its own vocabulary — building a claim, testing it, and letting the result have the last word.</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><p>Topic references follow the IB DP Computer Science guide (first assessment 2027), Theme A / A4 Machine Learning — always check against the current guide.</p><p>A teaching artefact built for a live demonstration, not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+</body>
+</html>

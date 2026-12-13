@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <title>Learning as experiment — From one node to a network</title>
+  <meta name="description" content="Training is a measurement process: the loss curve is the instrument, and the learning rate is a stability parameter you can drive into failure.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html">The node</a><a href="learning.html" aria-current="page">Learning</a><a href="xor.html">Falsification</a><a href="network.html">The network</a><a href="science.html">The science</a><a href="interview.html">Runbook</a></nav></div></header>
+
+  <main>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Simulation 2 of 4</p>
+        <h1>Learning as experiment</h1>
+        <p class="lede">Training is a measurement process. The loss curve is the instrument; the learning rate is a stability parameter — turn it up and the experiment fails, reproducibly, in front of you.</p>
+      </header>
+
+      <div class="sim-layout">
+        <div class="sim-stage">
+          <canvas id="learn-canvas" style="display:block;width:100%;height:360px;" aria-label="Scatter plot of two clusters with the trained node's decision boundary"></canvas>
+          <canvas id="loss-canvas" style="display:block;width:100%;height:220px;margin-top:0.75rem;" aria-label="Loss curve showing loss against epoch"></canvas>
+          <div class="readout" id="learn-readout" aria-live="polite" aria-atomic="true"></div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="control" style="flex-direction:row;flex-wrap:wrap;gap:0.5rem;">
+            <button type="button" class="btn btn-primary" id="btn-train">Train</button>
+            <button type="button" class="btn" id="btn-pause">Pause</button>
+            <button type="button" class="btn" id="btn-step">Step</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+          <div class="control">
+            <label for="learn-lr">Learning rate</label>
+            <input type="range" id="learn-lr" min="0.01" max="2" step="0.01" value="0.10">
+            <span class="control-value" id="learn-lr-value">0.10</span>
+          </div>
+          <div class="control">
+            <label for="learn-epf">Epochs per frame</label>
+            <input type="range" id="learn-epf" min="1" max="20" step="1" value="2">
+            <span class="control-value" id="learn-epf-value">2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-grid">
+        <div class="note">
+          <h2>What you're seeing</h2>
+          <p>Each frame moves the weights a small step downhill on the loss surface — that is gradient descent. The curve is the record: one loss value per epoch, so you can watch the hypothesis improve (or fail to).</p>
+        </div>
+        <div class="note">
+          <h2>The science</h2>
+          <p>This is a controlled experiment. The learning rate is the independent variable; the loss trajectory is the dependent variable; and the dataset and the seed are held fixed so the only thing that changes between runs is the rate.</p>
+        </div>
+        <div class="note">
+          <h2>Try this</h2>
+          <p>Run at <span class="kbd">0.10</span> and watch the loss fall for about 150 epochs — the run first reaches 0.90 accuracy at epoch 75 and ends near 0.92. Then press <span class="kbd">Reset</span>, set the rate to <span class="kbd">1.50</span>, and Train again: the loss jumps up by about 48% instead of falling smoothly, and accuracy stalls near 0.73. Because the seed is fixed, the failure is reproducible — run it twice and you will see the same spikes.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>Predict first</summary>
+        <p><strong>Will a higher learning rate always train faster?</strong></p>
+        <p>No. A higher rate takes bigger steps, so the node can overshoot the minimum: at <span class="kbd">1.50</span> the loss jumps up by about 48% above its running minimum within the first few epochs instead of falling smoothly, and the boundary swings in and locks into the wrong place — accuracy stalls near 0.73, while <span class="kbd">0.10</span> reaches 0.90 at epoch 75 and ends near 0.92. It fails the same way every time because the seed fixes both the data and the starting weights.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>Topic references follow the IB Diploma Programme Computer Science guide (first assessment 2027), Theme A — Concepts of computer science, topic A4 Machine Learning. Always check the current published guide for the authoritative wording and assessment requirements.</p><p>This is a teaching artefact built for a live demonstration. It is not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+
+  <script src="assets/js/mlkit.js"></script>
+  <script src="assets/js/sim-learning.js"></script>
+</body>
+</html>

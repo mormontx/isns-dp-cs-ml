@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <title>Runbook — From one node to a network</title>
+  <meta name="description" content="A presenter's runbook for the live demonstration: the five-minute click order, the words to say, the ninety-second fallback, and the questions to expect.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html">The node</a><a href="learning.html">Learning</a><a href="xor.html">Falsification</a><a href="network.html">The network</a><a href="science.html">The science</a><a href="interview.html" aria-current="page">Runbook</a></nav></div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Runbook</p>
+    <h1>Five minutes, in order</h1>
+    <p class="lede">The demo is the argument. Click deliberately, say one sentence per click, and let the failure on XOR do the persuading.</p>
+  </div>
+
+  <section>
+    <h2>The five-minute sequence</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Minute</th>
+            <th scope="col">Click</th>
+            <th scope="col">Say</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">0:00</td>
+            <td>Open <span class="kbd">node.html</span>. Drag <span class="kbd">w₁</span>, <span class="kbd">w₂</span> and <span class="kbd">bias b</span> until the boundary lands where you want it.</td>
+            <td>This is arithmetic, not magic — a weighted sum, an activation and a decision, and I am just setting the slope and the offset by hand.</td>
+          </tr>
+          <tr>
+            <td class="num">0:45</td>
+            <td>Pick a point on the wrong side of the boundary, then nudge <span class="kbd">w₁</span> until the <span class="kbd">prediction</span> flips.</td>
+            <td>That single weight is the hypothesis, and when I adjust it I am editing the hypothesis.</td>
+          </tr>
+          <tr>
+            <td class="num">1:15</td>
+            <td>Open <span class="kbd">learning.html</span> and press <span class="kbd">Train</span>.</td>
+            <td>Now I stop editing by hand, and <span class="kbd">loss</span> becomes the instrument reading — the number that tells me how wrong the hypothesis still is.</td>
+          </tr>
+          <tr>
+            <td class="num">1:45</td>
+            <td>Slide <span class="kbd">Learning rate</span> up towards 2.00 and press <span class="kbd">Train</span>; let it diverge, then bring it back down.</td>
+            <td>Push the step size too far and the experiment fails reproducibly — and that failure is information, not a glitch.</td>
+          </tr>
+          <tr>
+            <td class="num">2:30</td>
+            <td>Open <span class="kbd">xor.html</span>, set <span class="kbd">Model</span> to <span class="kbd">Single node</span>, press <span class="kbd">Train</span>, and let <span class="kbd">loss</span> plateau.</td>
+            <td>A single node cannot separate XOR, so this plateau is a falsification: the model class itself is wrong, not just the weights.</td>
+          </tr>
+          <tr>
+            <td class="num">3:15</td>
+            <td>Set <span class="kbd">Model</span> to <span class="kbd">Hidden layer</span> and <span class="kbd">Hidden nodes</span> to 4, then press <span class="kbd">Train</span>.</td>
+            <td>I changed the model class, not the weights — the hidden layer gives the model the shape it needs, and the loss falls.</td>
+          </tr>
+          <tr>
+            <td class="num">4:00</td>
+            <td>Open <span class="kbd">network.html</span>, toggle <span class="kbd">Show test set</span>, press <span class="kbd">Train 50 steps</span> four to six times, and watch <span class="kbd">train loss</span> fall while <span class="kbd">test loss</span> climbs.</td>
+            <td>The held-out set is the control: by now <span class="kbd">train loss</span> sits near 0.32 while <span class="kbd">test loss</span> sits near 0.98, and the gap between the two numbers is the evidence the network is memorising rather than generalising.</td>
+          </tr>
+          <tr>
+            <td class="num">4:45</td>
+            <td>Stop, turn to face the panel.</td>
+            <td>A node is a hypothesis, training is an experiment, and XOR is the result that proved the hypothesis wrong — which is exactly what we ask students to do in Group 4.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>The ninety-second version</h2>
+    <p>If you are cut short, keep the node and the XOR page and drop everything else. The exact clicks:</p>
+    <p><span class="kbd">node.html</span> › drag <span class="kbd">w₁</span>; <span class="kbd">xor.html</span> › <span class="kbd">Model</span> = <span class="kbd">Single node</span> › <span class="kbd">Train</span> › switch to <span class="kbd">Hidden layer</span> › <span class="kbd">Train</span>.</p>
+    <p>Then say the thesis once, slowly: a node is a hypothesis, training is an experiment, and XOR is the result that proved the hypothesis wrong.</p>
+  </section>
+
+  <section>
+    <h2>Questions to expect</h2>
+    <p>Ten likely questions, each with the shape of an answer rather than a script. Where the answer needs your own history or evidence, a placeholder marks the spot to fill in — nothing here invents it for you.</p>
+    <div class="note-grid">
+      <div class="note">
+        <p class="tag">Personal</p>
+        <h3>Why are you leaving your current school?</h3>
+        <p>Answer with what you are moving towards, not what you are leaving behind: IB DP Computer Science, a department where you can build material like this, a school whose context fits your next step. One sentence of direction, then stop. [[your example: one sentence of evidence for what you are moving towards]]</p>
+      </div>
+      <div class="note">
+        <p class="tag">Pedagogy</p>
+        <h3>How do you teach this to students whose maths is weak?</h3>
+        <p>Defer the notation. Start with the boundary as a line on a grid, then a weighted sum, then the derivative as "which way and how far". The sliders do the arithmetic so the student can hold the concept first and meet the algebra afterwards.</p>
+      </div>
+      <div class="note">
+        <p class="tag">Assessment</p>
+        <h3>How would you assess it?</h3>
+        <p>Formatively through the demo itself — can the student predict what happens before the click — and summatively through an explanation of the model, its loss and its limits. The assessed skill is the explanation, not the accuracy number.</p>
+      </div>
+      <div class="note">
+        <p class="tag">Troubleshooting</p>
+        <h3>What if a student's network never learns?</h3>
+        <p>That is the best day in the course. Work the diagnostic chain in order — data, then learning rate, then model class — and the XOR plateau is the worked example: sometimes it is the model class, not the tuning, that has to change.</p>
+      </div>
+      <div class="note">
+        <p class="tag">IA</p>
+        <h3>How does this connect to the IA?</h3>
+        <p>The IA asks for a computational solution to a real problem, with success criteria and testing. This site is the same discipline at a smaller scale: a hypothesis, a measure and a held-out test. [[your IA example: one sentence linking a past student project to this demo]]</p>
+      </div>
+      <div class="note">
+        <p class="tag">Experience</p>
+        <h3>What is your experience with the DP?</h3>
+        <p>Say plainly what you have taught or supervised, and what you learned about the assessment. Do not inflate it. [[your DP experience: one sentence of evidence — subjects, years, or an outcome you can name]]</p>
+      </div>
+      <div class="note">
+        <p class="tag">Differentiation</p>
+        <h3>How do you differentiate SL and HL?</h3>
+        <p>Keep the same demonstration for both levels and change the question rather than the material. I ask SL students to explain what the model does and to use it to make a prediction; I push HL students to explain why the update rule works and to reason about what the hidden layer changes. The differentiation is in the depth of the question, not in a claim about what each level covers.</p>
+      </div>
+      <div class="note">
+        <p class="tag">Tooling</p>
+        <h3>Isn't this just using a library?</h3>
+        <p>No — there is no library here. The node, the loss and the update step are written out, so the student sees the mechanism a library would hide. A library is a fine next step, but only after the idea is owned.</p>
+      </div>
+      <div class="note">
+        <p class="tag">Change</p>
+        <h3>What happens when the technology changes next year?</h3>
+        <p>The principles outlive the tools. A node, a loss and a training step will still be the grammar; the syntax may change. I teach the grammar and treat the syntax as disposable.</p>
+      </div>
+      <div class="note">
+        <p class="tag">Planning</p>
+        <h3>What would you do in the first term?</h3>
+        <p>Learn the department's routines and the students' starting points first, then build the course around a small number of demos like this one that students can run and break. Deliver early, not big.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="callout callout-warn">
+    <h2>What not to say</h2>
+    <p>Keep the private part private. Do not open with grievance — about hiring, accents, or schools that did not shortlist you — and do not generalise in the room about British schools or "passport obsession"; a panel hiring a colleague is assessing whether disagreement with you will be comfortable, and a grievance reads as a prediction of future conflict, however justified it is. If you are asked why you are leaving, answer with what you are moving towards, not what you are moving away from. The strongest candidate in the room is the one who makes the room easier, not harder.</p>
+  </section>
+
+  <section>
+    <h2>If the technology fails</h2>
+    <ul>
+      <li>Fall back to the print one-pager: open <span class="kbd">print.html</span> and talk from the page — every claim in the demo is written there.</li>
+      <li>Keep a downloaded copy of the repo on the laptop and open it from disk, so nothing depends on the internet or the school's network.</li>
+      <li>Run the ninety-second version verbally and draw the boundary by hand on paper; the argument survives without the screen.</li>
+      <li>Test the projector resolution beforehand — the canvases are drawn at device pixel ratio, so a boundary that looks sharp on the laptop can look blurred on the projector.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>A closing note on register</h2>
+    <p>Pause after each click and let the loss curve move before you speak; the screen is doing half the work. Each simulation page carries a <span class="kbd">Predict first</span> disclosure block, and the demonstration is stronger if you commit to a prediction out loud before clicking — that single move is what turns a demo into an experiment. Do not narrate the interface — "now I am clicking Train" — narrate the science: "the loss is falling, so the model is improving." Slow reads as authoritative; a rushed demo reads as a nervous one.</p>
+  </section>
+
+  <section>
+    <h2>Fill these in before the interview</h2>
+    <p>Three placeholders in this page need your own words. Work through them in order:</p>
+    <ul>
+      <li><span class="kbd">[[your example: one sentence of evidence for what you are moving towards]]</span> — for "Why are you leaving your current school?"</li>
+      <li><span class="kbd">[[your IA example: one sentence linking a past student project to this demo]]</span> — for "How does this connect to the IA?"</li>
+      <li><span class="kbd">[[your DP experience: one sentence of evidence — subjects, years, or an outcome you can name]]</span> — for "What is your experience with the DP?"</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><p>Topic references follow the IB DP Computer Science guide (first assessment 2027), Theme A / A4 Machine Learning — always check against the current guide.</p><p>A teaching artefact built for a live demonstration, not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+</body>
+</html>

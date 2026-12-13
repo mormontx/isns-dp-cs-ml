@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <title>The falsification — From one node to a network</title>
+  <meta name="description" content="XOR is a claim a single node cannot satisfy. Watch the single node plateau at chance, then add a hidden layer and watch the revised model succeed — the falsification and the fix side by side.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    .figure-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+    @media (max-width: 719px) { .figure-pair { grid-template-columns: minmax(0, 1fr); } }
+    .sim-stage .figure { margin: 0; }
+    .figure-pair canvas { width: 100%; height: 300px; }
+    .figure-pair figcaption .tag { margin-left: 0.5rem; }
+    .figure-pair .readout { margin-top: 0.6rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html">The node</a><a href="learning.html">Learning</a><a href="xor.html" aria-current="page">Falsification</a><a href="network.html">The network</a><a href="science.html">The science</a><a href="interview.html">Runbook</a></nav></div></header>
+
+  <main>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Simulation 3 of 4</p>
+        <h1>The falsification</h1>
+        <p class="lede">A single node embodies a precise claim: it can draw exactly one straight line. XOR forbids a straight line from separating its classes, so the single node must fail — and its failure is the measurement. Add one hidden layer and the same training succeeds. Both models stay on screen, so the contrast is always visible.</p>
+      </header>
+
+      <div class="sim-layout">
+        <div class="sim-stage">
+          <div class="figure-pair">
+            <figure class="figure">
+              <canvas id="xor-canvas-single" aria-label="Decision boundary of the single-node model on the XOR dataset"></canvas>
+              <figcaption>Single node <span class="tag" id="xor-tag-single" aria-hidden="true">active</span></figcaption>
+              <div class="readout" id="xor-readout-single" aria-live="polite"></div>
+            </figure>
+            <figure class="figure">
+              <canvas id="xor-canvas-hidden" aria-label="Decision boundary of the hidden-layer model on the XOR dataset"></canvas>
+              <figcaption>With hidden layer <span class="tag" id="xor-tag-hidden" aria-hidden="true">active</span></figcaption>
+              <div class="readout" id="xor-readout-hidden" aria-live="polite"></div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="control">
+            <label for="xor-model">Model</label>
+            <select id="xor-model">
+              <option value="single" selected>Single node</option>
+              <option value="mlp">Hidden layer</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="xor-hidden">Hidden nodes</label>
+            <input type="range" id="xor-hidden" min="1" max="8" step="1" value="4">
+            <span class="control-value" id="xor-hidden-value">4</span>
+          </div>
+          <button class="btn btn-primary" id="xor-train" type="button" aria-pressed="false">Train</button>
+          <button class="btn btn-ghost" id="xor-reset" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="note-grid">
+        <div class="note">
+          <h3>What you're seeing</h3>
+          <p>The single node can only draw one straight line. No straight line separates XOR, so it settles at 50% — the accuracy of a coin flip, which is the honest measurement of a model that cannot represent the task.</p>
+        </div>
+        <div class="note">
+          <h3>The science</h3>
+          <p>This is a falsification, not a failure to tune: no choice of the three weights fixes it, because the model class is wrong — that is what makes the claim scientific.</p>
+        </div>
+        <div class="note">
+          <h3>Try this</h3>
+          <p>Train the single node for 3000 epochs: it still plateaus at 50%. Then set <span class="kbd">Hidden nodes</span> to 2 and compare with 8 — ask why 2 is already sufficient.</p>
+        </div>
+      </div>
+
+      <details class="callout">
+        <summary>Predict first</summary>
+        <p><em>If you train the single node for ten times longer, will it separate XOR?</em></p>
+        <p>No. More training cannot repair a representational limit. Gradient descent only moves the three parameters — two weights and a bias — of a model that can express nothing but straight boundaries; ten times more epochs simply move those parameters around the same one-line family. When the model class cannot represent XOR, the loss plateaus at chance no matter how long you wait. That is a model-class limitation, not an optimisation failure. An optimisation failure is a model that <em>could</em> reach low loss but never gets there (a learning rate pushed too high is the classic example). The single node is different: there is no low-loss setting of its weights to find, so more time is not the missing ingredient. The fix is to change the model class — add the hidden layer.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>Topic references follow the IB Diploma Programme Computer Science guide (first assessment 2027), Theme A — Concepts of computer science, topic A4 Machine Learning. Always check the current published guide for the authoritative wording and assessment requirements.</p><p>This is a teaching artefact built for a live demonstration. It is not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+
+  <script src="assets/js/mlkit.js"></script>
+  <script src="assets/js/sim-xor.js"></script>
+</body>
+</html>

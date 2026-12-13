@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <title>A network, and a control — From one node to a network</title>
+  <meta name="description" content="The network as a graph of weighted edges, a step-by-step forward pass where every z and a is inspectable, and a held-out test set as the control against overfitting.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    .sim-stage canvas { display: block; width: 100%; }
+    #net-diagram { height: 430px; }
+    #net-boundary { height: 300px; margin-top: 1rem; }
+    .sim-stage .table { margin-bottom: 0; }
+    .sim-stage .table th { white-space: nowrap; }
+    .controls-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html">The node</a><a href="learning.html">Learning</a><a href="xor.html">Falsification</a><a href="network.html" aria-current="page">The network</a><a href="science.html">The science</a><a href="interview.html">Runbook</a></nav></div></header>
+
+  <main>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Simulation 4 of 4</p>
+        <h1>A network, and a control</h1>
+        <p class="lede">Two layers of nodes, connected by edges that <em>are</em> the weights. Step one example through it and read every <span class="kbd">z</span> and <span class="kbd">a</span>. Then train — and watch the held-out test loss, the control, catch the model when it starts fitting noise instead of pattern.</p>
+      </header>
+
+      <div class="sim-layout">
+        <div class="sim-stage">
+          <canvas id="net-diagram" aria-label="Diagram of the network: two input nodes, eight hidden nodes, and one output node, with edges showing the weights"></canvas>
+          <canvas id="net-boundary" aria-label="Decision boundary over the training points, with held-out test points shown hollow"></canvas>
+          <div class="table-wrap">
+            <table class="table" id="net-nodes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Node</th>
+                  <th scope="col" class="num">z (weighted sum)</th>
+                  <th scope="col" class="num">a (activation)</th>
+                </tr>
+              </thead>
+              <tbody id="net-nodes-body" aria-live="polite"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="controls-actions">
+            <button class="btn btn-primary" id="net-step" type="button">Step forward</button>
+            <button class="btn" id="net-train" type="button">Train 1 step</button>
+            <button class="btn" id="net-train50" type="button">Train 50 steps</button>
+            <button class="btn btn-ghost" id="net-reset" type="button">Reset</button>
+          </div>
+
+          <div class="control">
+            <label for="net-lr">Learning rate</label>
+            <input type="range" id="net-lr" min="0.01" max="0.50" step="0.01" value="0.05">
+            <span class="control-value" id="net-lr-value">0.05</span>
+          </div>
+
+          <div class="control">
+            <label for="net-test-toggle"><input type="checkbox" id="net-test-toggle"> Show test set</label>
+          </div>
+
+          <div class="readout" id="net-loss" aria-live="polite"></div>
+          <p class="control-value" id="net-step-value"></p>
+
+          <div class="callout">
+            <p>Press <span class="kbd">Train 50 steps</span> four to six times (each press is 50 steps) and watch <span class="kbd">train loss</span> keep falling while <span class="kbd">test loss</span> climbs. A correct run reads about <span class="kbd">train ≈ 0.33</span> and <span class="kbd">test ≈ 0.92</span> after six presses, and keeps widening to <span class="kbd">train ≈ 0.32</span> / <span class="kbd">test ≈ 0.98</span> with the gap peaking near step 390. Diverging losses are overfitting: the model is memorising the training points, and the withheld set catches it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-grid">
+        <div class="note">
+          <h3>What you're seeing</h3>
+          <p>Two layers of nodes, each doing a weighted sum and a nonlinearity; the edges are the weights, and they are the only thing training changes.</p>
+        </div>
+        <div class="note">
+          <h3>The science</h3>
+          <p>The test set is the control: it was withheld before training began, so a falling train loss with a rising test loss is evidence the model is fitting noise — a confound, identified by experimental design rather than by intuition.</p>
+        </div>
+        <div class="note">
+          <h3>Try this</h3>
+          <p>Reset, train 40 steps and record both losses; then explain why a low training loss alone would be a misleading conclusion.</p>
+        </div>
+      </div>
+
+      <details class="callout">
+        <summary>Predict first</summary>
+        <p><em>If train loss falls, is the model getting better?</em></p>
+        <p>Not necessarily. Train loss measures fit to the data the model has already seen, and it can fall while the model simply memorises noise. "Better" means better on data it has not seen — which is exactly what the test set measures. The test set is the control: it was withheld before training began, so its loss is the honest reading of generalisation. When train loss falls and test loss rises, the model is fitting the training set's accidents rather than its pattern, and a falling train loss alone would be a misleading conclusion.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>Topic references follow the IB Diploma Programme Computer Science guide (first assessment 2027), Theme A — Concepts of computer science, topic A4 Machine Learning. Always check the current published guide for the authoritative wording and assessment requirements.</p><p>This is a teaching artefact built for a live demonstration. It is not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+
+  <script src="assets/js/mlkit.js"></script>
+  <script src="assets/js/sim-network.js"></script>
+</body>
+</html>

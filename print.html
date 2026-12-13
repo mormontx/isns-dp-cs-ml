@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <title>Print one-pager — From one node to a network</title>
+  <meta name="description" content="A single A4 summary of the demonstration: the node, the experiment, and the falsification — plus the variables and the questions it answers.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    /* Screen-only niceties for the printable handout. */
+    .print-url { font-family: var(--mono); font-size: 0.95rem; }
+    .print-foot { margin-top: 1.5rem; font-size: 0.85rem; color: var(--ink-muted); }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { font-size: 10pt; line-height: 1.35; color: #000; background: #fff; }
+      h1 { font-size: 15pt; line-height: 1.15; margin-bottom: 4pt; }
+      h2 { font-size: 11.5pt; margin-top: 8pt; margin-bottom: 2pt; }
+      .page-head { padding-top: 0; }
+      .eyebrow { margin-bottom: 4pt; }
+      .card-grid { display: block !important; margin: 6pt 0; }
+      .card { display: block; padding: 0; margin: 0 0 5pt; border: 0; box-shadow: none; }
+      .card h2 { margin: 0 0 2pt; }
+      .card p { font-size: 10pt; line-height: 1.35; color: #000; }
+      .table { font-size: 9.5pt; margin: 4pt 0; }
+      .table th, .table td { padding: 3pt 6pt; }
+      ul { margin: 2pt 0 4pt; padding-left: 14pt; }
+      li { margin-bottom: 2pt; }
+      .print-url { font-size: 9.5pt; margin: 6pt 0 2pt; }
+      .print-foot { font-size: 8.5pt; color: #333; margin: 2pt 0 0; }
+      .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html">The node</a><a href="learning.html">Learning</a><a href="xor.html">Falsification</a><a href="network.html">The network</a><a href="science.html">The science</a><a href="interview.html">Runbook</a></nav></div></header>
+
+<main class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">IB DP Computer Science · Theme A, A4 · live demonstration</p>
+    <h1>From one node to a network — machine learning as experimental science</h1>
+  </header>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>1. The node</h2>
+      <p>A node is a hypothesis about how inputs map to outputs: a weighted sum of the inputs, plus a bias, passed through a nonlinearity (a sigmoid). Every number is readable — each weight says how strongly one input pushes the output, the bias sets the threshold, and the sigmoid squashes the result between 0 and 1. Choosing a single node is not choosing a number; it is choosing a claim: that the input space can be cut by one straight boundary.</p>
+    </article>
+    <article class="card">
+      <h2>2. The experiment</h2>
+      <p>Training is an experiment that tests the hypothesis against data. The loss function is the instrument reading — a single number saying how wrong the model is. Gradient descent is the method: compute the reading, find the direction that lowers it, take a small step, repeat. The learning rate sets the step size. Raise it too far and the system stops converging and starts diverging — the loss climbs instead of falling, exactly like an over-driven feedback loop.</p>
+    </article>
+    <article class="card">
+      <h2>3. The falsification</h2>
+      <p>XOR is the experiment the single node fails. Four points, two classes, no straight line that separates them. The loss plateaus near chance and further training will not move it — the failure is informative because it falsifies a model class, not a particular set of weights. Adding one hidden layer is not a patch; it is a revision of the model, the computational equivalent of adding a nonlinear term. The same loop — hypothesis, prediction, measurement, discrepancy, revision — then succeeds, and the loss falls below 0.05.</p>
+    </article>
+  </div>
+
+  <h2>Variables</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Independent</th>
+          <th scope="col">Dependent</th>
+          <th scope="col">Controlled</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Learning rate, hidden nodes, activation function, seed, epochs</td>
+          <td>Training loss, accuracy, test loss, boundary geometry</td>
+          <td>Dataset, seed (where fixed), epochs, order of examples</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Questions this answers</h2>
+  <ul>
+    <li><strong>Why computation is a science.</strong> It proceeds by falsifiable claims, measured with an instrument, and revised when the data defeat them.</li>
+    <li><strong>How you would assess it.</strong> Ask whether a student can name the hypothesis, the measurement, and the revision — not whether they can reproduce a demo.</li>
+    <li><strong>What a student investigation would look like.</strong> A controlled comparison of a single node against one hidden layer, across five seeds, with a held-out set, reported as a mean and a range.</li>
+  </ul>
+
+  <p class="print-url">Live site: https://USERNAME.github.io/isns-dp-cs-ml/</p>
+  <p class="print-foot">Topic references per the DP CS guide (first assessment 2027); verify against the current guide.</p>
+
+  <p><a class="btn btn-ghost" href="science.html">Back to the science page</a></p>
+</main>
+
+<footer class="site-footer"><div class="wrap"><p>Topic references follow the IB DP Computer Science guide (first assessment 2027), Theme A / A4 Machine Learning — always check against the current guide.</p><p>A teaching artefact built for a live demonstration, not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+</body>
+</html>
