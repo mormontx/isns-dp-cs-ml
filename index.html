@@ -16,25 +16,34 @@
   <main>
     <div class="wrap">
       <header class="page-head">
-        <p class="eyebrow">IB DP Computer Science · Theme A, A4 · Machine Learning</p>
+        <p class="eyebrow"><span class="seg">IB DP Computer Science</span><span class="seg">Theme A, A4</span><span class="seg">Machine Learning</span></p>
         <h1>From one node to a network.</h1>
-        <p class="lede">An interactive teaching sequence that treats machine learning the way Group 4 treats any science: a model, a measurement, a testable claim — and a result that can prove the model wrong.</p>
+        <p class="lede">An interactive teaching sequence that treats machine learning the way Group 4 treats any science: a model, a measurement, a testable claim — and <span class="mark">a result that can prove the model wrong</span>.</p>
       </header>
 
       <p class="thesis">A computational node is the smallest unit of a model: a weighted sum of inputs plus a bias, passed through a nonlinearity. On its own it is a hypothesis about how inputs map to outputs. Training is the experiment that tests that hypothesis against data. The loss function is the instrument reading. Gradient descent is the method. Overfitting is a confound. And when a single node fails, the failure is informative — it tells you the model class was wrong, not that the data were noisy.</p>
 
-      <div class="card-grid">
-        <article class="card">
-          <h2><a href="node.html">The node</a></h2>
-          <p>One weighted sum, one nonlinearity. Move the weights and watch a decision boundary appear. Nothing here is magic: it is arithmetic, and you can read every number.</p>
+      <div class="sequence">
+        <article class="sequence-row">
+          <span class="sequence-num" aria-hidden="true">01</span>
+          <div class="sequence-body">
+            <h2 class="sequence-title"><a href="node.html">The node</a></h2>
+            <p class="sequence-copy">One weighted sum, one nonlinearity. Move the weights and watch a decision boundary appear. Nothing here is magic: it is arithmetic, and you can read every number.</p>
+          </div>
         </article>
-        <article class="card">
-          <h2><a href="learning.html">The experiment</a></h2>
-          <p>Train the node on data by gradient descent. The loss curve is your measurement. Push the learning rate too far and the experiment fails in a way you can reproduce.</p>
+        <article class="sequence-row">
+          <span class="sequence-num" aria-hidden="true">02</span>
+          <div class="sequence-body">
+            <h2 class="sequence-title"><a href="learning.html">The experiment</a></h2>
+            <p class="sequence-copy">Train the node on data by gradient descent. The loss curve is your measurement. Push the learning rate too far and the experiment fails in a way you can reproduce.</p>
+          </div>
         </article>
-        <article class="card">
-          <h2><a href="xor.html">The falsification</a></h2>
-          <p>XOR is a claim a single node cannot satisfy. Watch it plateau, then add a hidden layer and watch the revised model succeed.</p>
+        <article class="sequence-row">
+          <span class="sequence-num" aria-hidden="true">03</span>
+          <div class="sequence-body">
+            <h2 class="sequence-title"><a href="xor.html">The falsification</a></h2>
+            <p class="sequence-copy">XOR is a claim a single node cannot satisfy. Watch it plateau, then add a hidden layer and watch the revised model succeed.</p>
+          </div>
         </article>
       </div>
 
