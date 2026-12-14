@@ -73,7 +73,7 @@
     w: 0,
     h: 0,
     deltas: [],         // rolling per-frame draw cost samples
-    plot: { size: 0, ox: 0, oy: 0 },
+    plot: { w: 0, h: 0, ox: 0, oy: 0 },
     off: {},            // offscreen layer cache
   };
 
@@ -261,11 +261,11 @@
     return { canvas: c, ctx: ctx, w: w, h: h };
   }
 
-  function plotT(ox, oy, size, extent) {
-    var lo = extent[0], hi = extent[1], span = (hi - lo) || 1, scale = size / span;
+  function plotT(ox, oy, w, h, extent) {
+    var T = ML.plot.transform({ w: w, h: h }, extent, { left: 0, right: 0, top: 0, bottom: 0 });
     return {
-      X: function (x) { return ox + (x - lo) * scale; },
-      Y: function (y) { return oy + (hi - y) * scale; },
+      X: function (x) { return ox + T.X(x); },
+      Y: function (y) { return oy + T.Y(y); },
     };
   }
 
@@ -325,10 +325,10 @@
     return pts;
   }
 
-  function fillHalf(ctx, ox, oy, size, extent, wx, wy, b, which, color, alpha) {
+  function fillHalf(ctx, ox, oy, w, h, extent, wx, wy, b, which, color, alpha) {
     var poly = halfPlanePoly(extent, wx, wy, b, which);
     if (poly.length < 3) return;
-    var T = plotT(ox, oy, size, extent);
+    var T = plotT(ox, oy, w, h, extent);
     ctx.beginPath();
     ctx.moveTo(T.X(poly[0][0]), T.Y(poly[0][1]));
     for (var i = 1; i < poly.length; i++) ctx.lineTo(T.X(poly[i][0]), T.Y(poly[i][1]));
@@ -339,11 +339,11 @@
     ctx.globalAlpha = 1;
   }
 
-  function drawLinearBoundary(ctx, ox, oy, size, extent, wx, wy, b) {
-    fillHalf(ctx, ox, oy, size, extent, wx, wy, b, 1, PAL.classB, 0.13);
-    fillHalf(ctx, ox, oy, size, extent, wx, wy, b, 0, PAL.classA, 0.10);
+  function drawLinearBoundary(ctx, ox, oy, w, h, extent, wx, wy, b) {
+    fillHalf(ctx, ox, oy, w, h, extent, wx, wy, b, 1, PAL.classB, 0.13);
+    fillHalf(ctx, ox, oy, w, h, extent, wx, wy, b, 0, PAL.classA, 0.10);
     var seg = lineSegment(extent, wx, wy, b);
-    var T = plotT(ox, oy, size, extent);
+    var T = plotT(ox, oy, w, h, extent);
     ctx.strokeStyle = PAL.accent;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -352,9 +352,9 @@
     ctx.stroke();
   }
 
-  function drawLineOnly(ctx, ox, oy, size, extent, wx, wy, b) {
+  function drawLineOnly(ctx, ox, oy, w, h, extent, wx, wy, b) {
     var seg = lineSegment(extent, wx, wy, b);
-    var T = plotT(ox, oy, size, extent);
+    var T = plotT(ox, oy, w, h, extent);
     ctx.strokeStyle = PAL.accent;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
@@ -366,7 +366,7 @@
   function drawScatterLayer(L, points, extent, radius) {
     var ctx = L.ctx;
     ctx.clearRect(0, 0, L.w, L.h);
-    var T = plotT(0, 0, L.w, extent);
+    var T = plotT(0, 0, L.w, L.h, extent);
     for (var i = 0; i < points.length; i++) {
       var p = points[i];
       ctx.fillStyle = p.label === 1 ? PAL.classB : PAL.classA;
@@ -378,22 +378,23 @@
 
   function buildLayers(w, h) {
     var margin = Math.max(10, Math.round(Math.min(w, h) * 0.035));
-    var plotSize = Math.max(120, Math.min(w, h) - 2 * margin);
-    var ox = Math.round((w - plotSize) / 2);
-    var oy = Math.round((h - plotSize) / 2);
-    state.plot = { size: plotSize, ox: ox, oy: oy, margin: margin };
+    var pw = Math.max(120, w - 2 * margin);
+    var ph = Math.max(120, h - 2 * margin);
+    var ox = Math.round((w - pw) / 2);
+    var oy = Math.round((h - ph) / 2);
+    state.plot = { w: pw, h: ph, ox: ox, oy: oy, margin: margin };
 
-    state.off.clusters = makeLayer(plotSize, plotSize);
+    state.off.clusters = makeLayer(pw, ph);
     drawScatterLayer(state.off.clusters, learnData.points, learnExtent, 3.2);
 
-    state.off.xor = makeLayer(plotSize, plotSize);
+    state.off.xor = makeLayer(pw, ph);
     drawScatterLayer(state.off.xor, xorData.points, xorExtent, 3.0);
 
-    state.off.linear = makeLayer(plotSize, plotSize);
-    drawLinearBoundary(state.off.linear.ctx, 0, 0, plotSize, xorExtent, best.wx, best.wy, best.b);
+    state.off.linear = makeLayer(pw, ph);
+    drawLinearBoundary(state.off.linear.ctx, 0, 0, pw, ph, xorExtent, best.wx, best.wy, best.b);
 
-    state.off.mlp = makeLayer(plotSize, plotSize);
-    var s = { ctx: state.off.mlp.ctx, w: plotSize, h: plotSize, empty: false };
+    state.off.mlp = makeLayer(pw, ph);
+    var s = { ctx: state.off.mlp.ctx, w: pw, h: ph, empty: false };
     ML.plot.boundary(s, function (x, y) { return mlpModel.predict([x, y]); }, {
       extent: xorExtent,
       color: PAL.classB,
@@ -401,6 +402,7 @@
       alpha: 0.14,
       line: true,
       resolution: 88,
+      pad: { left: 0, right: 0, top: 0, bottom: 0 },
     });
   }
 
@@ -447,9 +449,9 @@
   }
 
   function drawLossInset(ctx, plot, losses, prog, color) {
-    var iw = Math.min(150, plot.size * 0.42);
-    var ih = Math.min(110, plot.size * 0.32);
-    var ix = plot.ox + plot.size - iw - 8;
+    var iw = Math.min(150, plot.w * 0.42);
+    var ih = Math.min(110, plot.h * 0.32);
+    var ix = plot.ox + plot.w - iw - 8;
     var iy = plot.oy + 8;
     ctx.save();
     ctx.fillStyle = PAL.surface;
@@ -616,48 +618,48 @@
     var e = ease(t);
     switch (stepIdx) {
       case 0: {
-        ctx.drawImage(state.off.clusters.canvas, plot.ox, plot.oy, plot.size, plot.size);
+        ctx.drawImage(state.off.clusters.canvas, plot.ox, plot.oy, plot.w, plot.h);
         if (e > 0.002) {
           var w0 = learnRun.snaps[0];
           ctx.globalAlpha = e;
-          drawLinearBoundary(ctx, plot.ox, plot.oy, plot.size, learnExtent, w0[0], w0[1], w0[2]);
+          drawLinearBoundary(ctx, plot.ox, plot.oy, plot.w, plot.h, learnExtent, w0[0], w0[1], w0[2]);
           ctx.globalAlpha = 1;
         }
         break;
       }
       case 1: {
         var w1 = snapAt(learnRun.snaps, e);
-        drawLinearBoundary(ctx, plot.ox, plot.oy, plot.size, learnExtent, w1[0], w1[1], w1[2]);
-        ctx.drawImage(state.off.clusters.canvas, plot.ox, plot.oy, plot.size, plot.size);
+        drawLinearBoundary(ctx, plot.ox, plot.oy, plot.w, plot.h, learnExtent, w1[0], w1[1], w1[2]);
+        ctx.drawImage(state.off.clusters.canvas, plot.ox, plot.oy, plot.w, plot.h);
         drawLossInset(ctx, plot, learnRun.losses, e, PAL.accent);
         break;
       }
       case 2: {
         var w2 = snapAt(failRun.snaps, e);
-        drawLinearBoundary(ctx, plot.ox, plot.oy, plot.size, learnExtent, w2[0], w2[1], w2[2]);
-        ctx.drawImage(state.off.clusters.canvas, plot.ox, plot.oy, plot.size, plot.size);
+        drawLinearBoundary(ctx, plot.ox, plot.oy, plot.w, plot.h, learnExtent, w2[0], w2[1], w2[2]);
+        ctx.drawImage(state.off.clusters.canvas, plot.ox, plot.oy, plot.w, plot.h);
         drawLossInset(ctx, plot, failRun.losses, e, PAL.accent2);
         break;
       }
       case 3: {
         ctx.globalAlpha = 1 - e;
-        ctx.drawImage(state.off.clusters.canvas, plot.ox, plot.oy, plot.size, plot.size);
+        ctx.drawImage(state.off.clusters.canvas, plot.ox, plot.oy, plot.w, plot.h);
         ctx.globalAlpha = e;
-        ctx.drawImage(state.off.xor.canvas, plot.ox, plot.oy, plot.size, plot.size);
+        ctx.drawImage(state.off.xor.canvas, plot.ox, plot.oy, plot.w, plot.h);
         ctx.globalAlpha = 1;
         var th0 = 45 * DEG, d0 = 0;
         var th = th0 + (best.th - th0) * e;
         var d = d0 + (best.d - d0) * e;
-        drawLineOnly(ctx, plot.ox, plot.oy, plot.size, xorExtent, Math.cos(th), Math.sin(th), -d);
+        drawLineOnly(ctx, plot.ox, plot.oy, plot.w, plot.h, xorExtent, Math.cos(th), Math.sin(th), -d);
         break;
       }
       case 4: {
         ctx.globalAlpha = 1 - e;
-        ctx.drawImage(state.off.linear.canvas, plot.ox, plot.oy, plot.size, plot.size);
+        ctx.drawImage(state.off.linear.canvas, plot.ox, plot.oy, plot.w, plot.h);
         ctx.globalAlpha = e;
-        ctx.drawImage(state.off.mlp.canvas, plot.ox, plot.oy, plot.size, plot.size);
+        ctx.drawImage(state.off.mlp.canvas, plot.ox, plot.oy, plot.w, plot.h);
         ctx.globalAlpha = 1;
-        ctx.drawImage(state.off.xor.canvas, plot.ox, plot.oy, plot.size, plot.size);
+        ctx.drawImage(state.off.xor.canvas, plot.ox, plot.oy, plot.w, plot.h);
         break;
       }
       case 5: {

@@ -38,6 +38,7 @@
  *   ML.plot.axes(s, opts)
  *   ML.plot.curve(s, series, opts)
  *   ML.plot.gridPredict(predictFn, resolution, extent)   pure-JS helper (testable)
+ *   ML.plot.transform(s, extent, pad)                    fill-the-box data<->pixel map
  *
  * Both Perceptron and MLP expose `gradients(points)` (the mean gradient of
  * lossOn w.r.t. every weight and bias) so the self-test can verify backprop
@@ -685,21 +686,38 @@ function stage(canvas, opts) {
 }
 
 /**
- * Map a square data extent [lo, hi] x [lo, hi] onto the largest centred square
- * that fits the canvas, with y flipped so +y points up on screen.
+ * Map a square data extent [lo, hi] x [lo, hi] onto the plot rectangle of the
+ * canvas. X and Y are scaled independently so the plot fills the box — no
+ * letterboxing — while a small margin is reserved for the axis labels drawn by
+ * axes(). `pad` overrides those margins (the label-free story figure passes all
+ * zeros). The inverse dataX/dataY methods let pointer hit-testing recover the
+ * exact data coordinates a forward X/Y placed at a pixel, so a click on a drawn
+ * dot always selects that dot.
  */
-function squareTransform(s, extent) {
+function plotTransform(s, extent, pad) {
+  const p = pad || {};
   const lo = extent[0];
   const hi = extent[1];
-  const span = hi - lo || 1;
-  const size = Math.min(s.w, s.h);
-  const ox = (s.w - size) / 2;
-  const oy = (s.h - size) / 2;
-  const scale = size / span;
+  const span = (hi - lo) || 1;
+  const padL = p.left != null ? p.left : 48;
+  const padR = p.right != null ? p.right : 14;
+  const padT = p.top != null ? p.top : 14;
+  const padB = p.bottom != null ? p.bottom : 36;
+  const pw = Math.max(1, s.w - padL - padR);
+  const ph = Math.max(1, s.h - padT - padB);
+  const scaleX = pw / span;
+  const scaleY = ph / span;
   return {
-    X: function (x) { return ox + (x - lo) * scale; },
-    Y: function (y) { return oy + (hi - y) * scale; },
-    ox, oy, size, scale,
+    X: function (x) { return padL + (x - lo) * scaleX; },
+    Y: function (y) { return padT + (hi - y) * scaleY; },
+    dataX: function (px) { return lo + (px - padL) / scaleX; },
+    dataY: function (py) { return hi - (py - padT) / scaleY; },
+    ox: padL,
+    oy: padT,
+    pw: pw,
+    ph: ph,
+    scaleX: scaleX,
+    scaleY: scaleY,
   };
 }
 
@@ -713,7 +731,7 @@ function scatter(s, points, opts) {
   const strokeColor = o.strokeColor || cssColor("--surface");
   const strokeWidth = o.strokeWidth != null ? o.strokeWidth : 1;
   const ctx = s.ctx;
-  const T = squareTransform(s, extent);
+  const T = plotTransform(s, extent, o.pad);
   for (let i = 0; i < points.length; i++) {
     const p = points[i];
     ctx.fillStyle = p.label === 1 ? colorB : colorA;
@@ -766,7 +784,7 @@ function boundary(s, predictFn, opts) {
   const lo = extent[0];
   const hi = extent[1];
   const step = (hi - lo) / resolution;
-  const T = squareTransform(s, extent);
+  const T = plotTransform(s, extent, o.pad);
   const grid = gridPredict(predictFn, resolution, extent);
 
   // Fill the class-1 region in one path (cheap: a single fill call).
@@ -867,7 +885,7 @@ function axes(s, opts) {
   const yLabel = o.yLabel != null ? o.yLabel : "x₂";
   const showGrid = o.grid !== false;
   const ctx = s.ctx;
-  const T = squareTransform(s, extent);
+  const T = plotTransform(s, extent, o.pad);
   const lo = extent[0];
   const hi = extent[1];
   const ink = cssColor("--ink");
@@ -875,7 +893,7 @@ function axes(s, opts) {
 
   ctx.strokeStyle = ink;
   ctx.lineWidth = 1;
-  ctx.strokeRect(T.ox, T.oy, T.size, T.size);
+  ctx.strokeRect(T.ox, T.oy, T.pw, T.ph);
 
   const ticks = niceTicks(lo, hi, 6);
   const stepGuess = ticks.length > 1 ? (ticks[1] - ticks[0]) : (hi - lo);
@@ -898,7 +916,7 @@ function axes(s, opts) {
     // x tick label
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
-    ctx.fillText(tickLabel(t, stepGuess), T.X(t), T.oy + T.size + 6);
+    ctx.fillText(tickLabel(t, stepGuess), T.X(t), T.oy + T.ph + 6);
     // y tick label
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
@@ -908,10 +926,10 @@ function axes(s, opts) {
   // axis titles
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(xLabel, T.ox + T.size / 2, T.oy + T.size + 28);
+  ctx.fillText(xLabel, T.ox + T.pw / 2, T.oy + T.ph + 28);
 
   ctx.save();
-  ctx.translate(T.ox - 30, T.oy + T.size / 2);
+  ctx.translate(T.ox - 30, T.oy + T.ph / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
@@ -1066,6 +1084,7 @@ const plot = {
   axes,
   curve,
   gridPredict,
+  transform: plotTransform,
 };
 
 /* ========================================================================== */

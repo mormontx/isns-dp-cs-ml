@@ -229,35 +229,27 @@
 
   function drawPointsFilled(s, points, extent, classA, classB) {
     if (!s || s.empty || !s.ctx) return;
-    var lo = extent[0], hi = extent[1], span = hi - lo || 1;
-    var size = Math.min(s.w, s.h);
-    var ox = (s.w - size) / 2;
-    var oy = (s.h - size) / 2;
-    var scale = size / span;
+    var T = ML.plot.transform(s, extent);
     var ctx = s.ctx;
     for (var i = 0; i < points.length; i++) {
       var p = points[i];
       ctx.fillStyle = p.label === 1 ? classB : classA;
       ctx.beginPath();
-      ctx.arc(ox + (p.x - lo) * scale, oy + (hi - p.y) * scale, 4.5, 0, Math.PI * 2);
+      ctx.arc(T.X(p.x), T.Y(p.y), 4.5, 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
   function drawPointsHollow(s, points, extent, classA, classB) {
     if (!s || s.empty || !s.ctx) return;
-    var lo = extent[0], hi = extent[1], span = hi - lo || 1;
-    var size = Math.min(s.w, s.h);
-    var ox = (s.w - size) / 2;
-    var oy = (s.h - size) / 2;
-    var scale = size / span;
+    var T = ML.plot.transform(s, extent);
     var ctx = s.ctx;
     for (var i = 0; i < points.length; i++) {
       var p = points[i];
       ctx.strokeStyle = p.label === 1 ? classB : classA;
       ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.arc(ox + (p.x - lo) * scale, oy + (hi - p.y) * scale, 5.2, 0, Math.PI * 2);
+      ctx.arc(T.X(p.x), T.Y(p.y), 5.2, 0, Math.PI * 2);
       ctx.stroke();
     }
   }

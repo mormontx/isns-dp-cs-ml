@@ -224,7 +224,7 @@ pre code {
    Layout: wrap and header
    -------------------------------------------------------------------------- */
 .wrap {
-  max-width: 1080px;
+  max-width: min(1560px, 100%);
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -1002,7 +1002,8 @@ input[type="range"]:active::-moz-range-thumb {
   grid-template-columns: minmax(0, 1fr) 300px;
   gap: 1rem;
   align-items: start;
-  margin: 0.4rem 0 0.5rem;
+  max-width: 1280px;
+  margin: 0.4rem auto 0.5rem;
 }
 
 @media (max-width: 979px) {

@@ -129,15 +129,10 @@
     return best;
   }
 
-  /** Inverse of ML.plot's square transform: canvas pixel -> data coords. */
+  /** Inverse of ML.plot's fill transform: canvas pixel -> data coords. */
   function dataFromBox(extent, w, h, px, py) {
-    var lo = extent[0], hi = extent[1];
-    var span = (hi - lo) || 1;
-    var size = Math.min(w, h);
-    var ox = (w - size) / 2;
-    var oy = (h - size) / 2;
-    var scale = size / span;
-    return { x: lo + (px - ox) / scale, y: hi - (py - oy) / scale };
+    var T = ML.plot.transform({ w: w, h: h }, extent);
+    return { x: T.dataX(px), y: T.dataY(py) };
   }
 
   /** Clamp a data point into the square extent [lo, hi]². */
@@ -270,24 +265,12 @@
       };
     }
 
-    function squareTransform(s) {
-      var lo = extent[0], hi = extent[1];
-      var span = (hi - lo) || 1;
-      var size = Math.min(s.w, s.h);
-      var ox = (s.w - size) / 2;
-      var oy = (s.h - size) / 2;
-      var scale = size / span;
-      return {
-        X: function (x) { return ox + (x - lo) * scale; },
-        Y: function (y) { return oy + (hi - y) * scale; },
-      };
-    }
-
     function dataPerPx() {
       var rect = canvas.getBoundingClientRect();
-      var size = Math.min(rect.width, rect.height);
-      if (size <= 0) return 1;
-      return (extent[1] - extent[0]) / size;
+      if (rect.width <= 0 || rect.height <= 0) return 1;
+      var T = ML.plot.transform({ w: rect.width, h: rect.height }, extent);
+      var g = T.scaleX * T.scaleY;
+      return g > 0 ? 1 / Math.sqrt(g) : 1;
     }
 
     function activePoint() {
@@ -411,7 +394,7 @@
         // from these dots). The dots stay visible at rest so the line reads as
         // something you can grab.
         if (showBoundary.checked) {
-          var T = squareTransform(s);
+          var T = ML.plot.transform(s, extent);
           var anchors = lineAnchors(state, extent);
           if (anchors.length === 2) {
             s.ctx.beginPath();
@@ -436,7 +419,7 @@
 
         var ap = activePoint();
         if (ap) {
-          var Ta = squareTransform(s);
+          var Ta = ML.plot.transform(s, extent);
           var pxx = Ta.X(ap.x);
           var pyy = Ta.Y(ap.y);
           s.ctx.beginPath();
@@ -535,8 +518,8 @@
 
     function hitTest(x, y) {
       // The line wins over dots (you can always grab the boundary even where a
-      // dot sits close to it). Points and the line only exist inside the plot
-      // square; the letterboxed margin returns null (nothing to hit).
+      // dot sits close to it). Points and the line only exist inside the data
+      // extent; anything outside that extent returns null (nothing to hit).
       var lo = extent[0], hi = extent[1];
       if (x < lo || x > hi || y < lo || y > hi) return null;
 

@@ -76,6 +76,19 @@
     };
   }
 
+  /* Map a data square [lo,hi]x[lo,hi] onto a w x h screen rect centred at cx,cy,
+     scaling each axis independently so the plot fills the box (no letterbox). */
+  function rectT(cx, cy, w, h, extent) {
+    var lo = extent[0], hi = extent[1], span = (hi - lo) || 1;
+    var ox = cx - w / 2, oy = cy - h / 2;
+    var scaleX = w / span, scaleY = h / span;
+    return {
+      X: function (x) { return ox + (x - lo) * scaleX; },
+      Y: function (y) { return oy + (hi - y) * scaleY; },
+      ox: ox, oy: oy, w: w, h: h, scaleX: scaleX, scaleY: scaleY,
+    };
+  }
+
   /* Shade the two predicted regions and draw the contour between them.
      classify(x, y) -> 0|1. Cheap: one fill path per region. */
   function drawRegion(ctx, T, extent, res, classify, opts) {
@@ -153,8 +166,7 @@
 
     function draw(ctx, w, h, t) {
       ctx.clearRect(0, 0, w, h);
-      var size = Math.max(8, Math.min(w, h) - 2);
-      var T = squareT(w / 2, h / 2, size, ext);
+      var T = rectT(w / 2, h / 2, Math.max(2, w - 2), Math.max(2, h - 2), ext);
       var angle = t * 0.0006; // 0.6 rad/s => one full turn in ~10.5 s
       var wx = Math.cos(angle), wy = Math.sin(angle);
       drawRegion(ctx, T, ext, 42, function (x, y) { return (wx * x + wy * y) >= 0 ? 1 : 0; }, {
@@ -277,8 +289,7 @@
     function draw(ctx, w, h, t) {
       ctx.clearRect(0, 0, w, h);
       var p = (t % CYCLE) / CYCLE;
-      var size = Math.max(8, Math.min(w, h) - 2);
-      var T = squareT(w / 2, h / 2, size, ext);
+      var T = rectT(w / 2, h / 2, Math.max(2, w - 2), Math.max(2, h - 2), ext);
 
       var morphStart = 0.42, morphEnd = 0.58;
       var linearAlpha, curvedAlpha;
@@ -310,7 +321,7 @@
       ctx.font = "600 12px " + MONO;
       ctx.fillStyle = PAL.inkMuted;
       ctx.textAlign = "center"; ctx.textBaseline = "top";
-      ctx.fillText("accuracy " + ML.fmt(acc * 100, 0) + "%", w / 2, T.oy + T.size + 6);
+      ctx.fillText("accuracy " + ML.fmt(acc * 100, 0) + "%", w / 2, T.oy + T.h + 6);
     }
 
     return { draw: draw, staticDraw: function (ctx, w, h) { draw(ctx, w, h, 6300); } };

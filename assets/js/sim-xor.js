@@ -238,22 +238,16 @@
     }
   }
 
-  /** Draw points in data space, matching the squareTransform used by mlkit. */
+  /** Draw points in data space, matching ML.plot's fill transform. */
   function drawPoints(s, points, extent, classA, classB) {
     if (!s || s.empty || !s.ctx) return;
-    var lo = extent[0];
-    var hi = extent[1];
-    var span = hi - lo || 1;
-    var size = Math.min(s.w, s.h);
-    var ox = (s.w - size) / 2;
-    var oy = (s.h - size) / 2;
-    var scale = size / span;
+    var T = ML.plot.transform(s, extent);
     var ctx = s.ctx;
     for (var i = 0; i < points.length; i++) {
       var p = points[i];
       ctx.fillStyle = p.label === 1 ? classB : classA;
       ctx.beginPath();
-      ctx.arc(ox + (p.x - lo) * scale, oy + (hi - p.y) * scale, 2.4, 0, Math.PI * 2);
+      ctx.arc(T.X(p.x), T.Y(p.y), 2.4, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -271,8 +265,10 @@
     );
     ML.plot.axes(s, { extent: extent, xLabel: "x\u2081", yLabel: "x\u2082" });
     drawPoints(s, points, extent, classA, classB);
-    // CSS pixels per data-space unit — used to size the grab radius.
-    return Math.min(s.w, s.h) / (extent[1] - extent[0] || 1);
+    // CSS pixels per data-space unit (geometric mean of the two fill scales) —
+    // used to size the grab radius.
+    var T = ML.plot.transform(s, extent);
+    return Math.sqrt(T.scaleX * T.scaleY);
   }
 
   var els = {};
@@ -464,19 +460,14 @@
     return state.singleScale > 0 ? state.singleScale : 90; // 90 ≈ 300px / 3.2 units
   }
 
-  /** Convert a pointer's client coords into data space (inverse of squareTransform). */
+  /** Convert a pointer's client coords into data space (inverse of ML.plot.transform). */
   function toData(clientX, clientY) {
     var rect = els.singleCanvas.getBoundingClientRect();
-    var lo = CONFIG.extent[0];
-    var hi = CONFIG.extent[1];
-    var span = hi - lo || 1;
-    var size = Math.min(rect.width, rect.height);
-    var ox = (rect.width - size) / 2;
-    var oy = (rect.height - size) / 2;
-    var scale = size / span;
+    if (rect.width <= 0 || rect.height <= 0) return { x: 0, y: 0 };
+    var T = ML.plot.transform({ w: rect.width, h: rect.height }, CONFIG.extent);
     return {
-      x: lo + (clientX - rect.left - ox) / scale,
-      y: hi - (clientY - rect.top - oy) / scale,
+      x: T.dataX(clientX - rect.left),
+      y: T.dataY(clientY - rect.top),
     };
   }
 
