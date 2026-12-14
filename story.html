@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <title>The argument, in seven scrolls — From one node to a network</title>
+  <meta name="description" content="A scroll-driven telling of the whole argument: hypothesis, experiment, instrument, falsification, revised model, control. Each number is read off the real model.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="story-page">
+  <header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html">The node</a><a href="learning.html">Learning</a><a href="xor.html">Falsification</a><a href="network.html">The network</a><a href="science.html">The science</a><a href="story.html" aria-current="page">Story</a><a href="interview.html">Runbook</a></nav></div></header>
+
+  <main>
+    <div class="wrap">
+      <header class="page-head page-head--compact">
+        <p class="eyebrow"><span class="seg">The argument</span><span class="seg">scroll-driven</span></p>
+        <h1>The argument, in seven scrolls</h1>
+        <p class="lede">Scroll, and the figure plays. Each step states one move of the same argument the simulations make: a hypothesis, an experiment, an instrument, a falsification, a revised model, and a control.</p>
+      </header>
+    </div>
+
+    <div class="wrap">
+    <div class="story" id="story">
+      <div class="story-visual" id="story-visual">
+        <div class="story-visual-inner">
+          <canvas id="story-canvas" aria-hidden="true"></canvas>
+          <div class="story-status" role="status" aria-live="polite">
+            <span class="story-counter" id="story-counter">1 / 7</span>
+            <span class="story-readout" id="story-readout"></span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="story-steps" id="story-steps">
+        <li class="story-step" id="story-step-1">
+          <p class="story-kicker"><span class="story-num">01</span> The hypothesis</p>
+          <h2 id="scroll-1"><a class="story-anchor" href="#scroll-1">A line is a hypothesis</a></h2>
+          <p>A node is a weighted sum of its inputs, plus a bias, passed through a nonlinearity.</p>
+          <p>Two clusters of data sit in front of it, with no boundary drawn.</p>
+          <p>The line <em>is</em> the hypothesis: one claim about how the inputs map to the output.</p>
+          <p>As this step arrives, the hypothesis appears — a single straight line, and nothing more.</p>
+        </li>
+
+        <li class="story-step" id="story-step-2">
+          <p class="story-kicker"><span class="story-num">02</span> The measurement</p>
+          <h2 id="scroll-2"><a class="story-anchor" href="#scroll-2">Training is an experiment</a></h2>
+          <p>Training tests the hypothesis against the data.</p>
+          <p>Gradient descent is the method: read the loss, step downhill, repeat.</p>
+          <p>The loss is the instrument reading — one number saying how wrong the hypothesis still is.</p>
+          <p>Watch it fall from about 0.70 to about 0.22, and watch the boundary settle as it does.</p>
+        </li>
+
+        <li class="story-step" id="story-step-3">
+          <p class="story-kicker"><span class="story-num">03</span> The failure</p>
+          <h2 id="scroll-3"><a class="story-anchor" href="#scroll-3">Push the experiment too far</a></h2>
+          <p>Turn the learning rate up to 1.50 and run the same experiment again.</p>
+          <p>The loss spikes to about 48% above its running minimum, and the boundary swings and locks in the wrong place.</p>
+          <p>The failure is reproducible: run it twice and the spikes repeat.</p>
+          <p>A reproducible failure is information, not a glitch.</p>
+        </li>
+
+        <li class="story-step" id="story-step-4">
+          <p class="story-kicker"><span class="story-num">04</span> The falsification</p>
+          <h2 id="scroll-4"><a class="story-anchor" href="#scroll-4">Now try XOR</a></h2>
+          <p>Replace the two clusters with XOR: four corners, two classes, arranged so no straight line can separate them.</p>
+          <p>A straight line has a ceiling here, and you can read it: the best it reaches is about 74% accuracy.</p>
+          <p>That ceiling is the representational limit — not a tuning failure.</p>
+        </li>
+
+        <li class="story-step" id="story-step-5">
+          <p class="story-kicker"><span class="story-num">05</span> The revision</p>
+          <h2 id="scroll-5"><a class="story-anchor" href="#scroll-5">Change the model class</a></h2>
+          <p>Change the model class, not the weights.</p>
+          <p>A hidden layer lets the boundary bend, and the same training now passes 95%.</p>
+          <p>The reference run reaches 0.9531 at epoch 16.</p>
+          <p>Adding a hidden layer is a richer model, not a patch.</p>
+        </li>
+
+        <li class="story-step" id="story-step-6">
+          <p class="story-kicker"><span class="story-num">06</span> The control</p>
+          <h2 id="scroll-6"><a class="story-anchor" href="#scroll-6">Hold something back</a></h2>
+          <p>Now withhold a test set before training begins.</p>
+          <p>The training loss keeps falling while the test loss climbs — about 0.32 against 0.98 after 400 training steps.</p>
+          <p>The withheld set is the control.</p>
+          <p>That gap is overfitting: the model is memorising the training points.</p>
+        </li>
+
+        <li class="story-step" id="story-step-7">
+          <p class="story-kicker"><span class="story-num">07</span> The point</p>
+          <h2 id="scroll-7"><a class="story-anchor" href="#scroll-7">So what are you actually teaching?</a></h2>
+          <p>The same loop runs through every page: hypothesis, experiment, instrument, falsification, revised model, control.</p>
+          <p>You are teaching that a result which can prove you wrong is worth more than a result which can only agree with you.</p>
+          <p><a href="interview.html">The runbook gives the click order for the live version.</a></p>
+          <p><a href="science.html">The science page states the argument in full.</a></p>
+        </li>
+      </ol>
+    </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>Topic references follow the IB Diploma Programme Computer Science guide (first assessment 2027), Theme A — Concepts of computer science, topic A4 Machine Learning. Always check the current published guide for the authoritative wording and assessment requirements.</p><p>This is a teaching artefact built for a live demonstration. It is not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+
+  <script src="assets/js/mlkit.js"></script>
+  <script src="assets/js/story.js"></script>
+</body>
+</html>
