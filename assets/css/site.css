@@ -970,6 +970,431 @@ input[type="range"]:active::-moz-range-thumb {
 }
 
 /* --------------------------------------------------------------------------
+   Compact bench layout (simulation pages)
+   -------------------------------------------------------------------------- */
+
+/* Compact page head: shrink the display heading so the header plus the bench
+   fits one screen. Applied as a modifier alongside .page-head. */
+.page-head--compact {
+  padding: 0.6rem 0 0.15rem;
+}
+
+.page-head--compact .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.page-head--compact h1 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin-bottom: 0.2rem;
+}
+
+.page-head--compact .lede {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  max-width: 80ch;
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1rem;
+  align-items: start;
+  margin: 0.4rem 0 0.5rem;
+}
+
+@media (max-width: 979px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.bench-stage,
+.bench-controls {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.bench-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bench-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  max-height: min(60vh, 540px);
+}
+
+/* Canvas toolbar: the direct-manipulation controls for the node page sit on the
+   plot itself, not the sidebar, so a presenter never has to scroll mid-demo. */
+.bench-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.bench-toolbar .seg-toggle {
+  display: inline-flex;
+  gap: 1.5px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.bench-toolbar .seg-toggle .seg {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bench-toolbar .seg-toggle .seg.is-on {
+  color: var(--ink-on-lime);
+  background: var(--lime);
+}
+
+.bench-toolbar .seg-toggle .seg:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 1px var(--ink);
+  border-radius: 2px;
+}
+
+.bench-toolbar .btn {
+  min-height: 40px;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.bench-toolbar #node-drag-hint {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .bench-toolbar #node-drag-hint {
+    display: none;
+  }
+}
+
+/* The sim-*.js plotter sizes a canvas's backing store from its CSS box
+   (ML.plot.stage reads getBoundingClientRect), so every stage canvas needs an
+   explicit CSS height — never the canvas's intrinsic size. */
+.bench-stage canvas {
+  display: block;
+  width: 100%;
+  height: min(52vh, 460px);
+}
+
+/* Draggable canvases show the same two-ring focus treatment as the rest of the
+   system when keyboard focus lands on them. */
+.bench-stage canvas:focus-visible,
+.play-canvas:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--ink);
+  border-radius: 2px;
+}
+
+/* Multi-canvas pages: split the stage height so the page still fits one screen
+   at 1440x900. */
+.bench-stage #learn-canvas,
+.bench-stage #loss-canvas {
+  height: min(28vh, 250px);
+}
+
+.bench-stage #net-diagram,
+.bench-stage #net-boundary {
+  height: min(34vh, 300px);
+}
+
+/* Side-by-side stage row for pages with two plots (the network page). */
+.bench-stage-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+@media (max-width: 979px) {
+  .bench-stage-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A long readout table inside the stage scrolls in place rather than pushing
+   the page taller. */
+.bench-stage .table-wrap {
+  max-height: min(16vh, 140px);
+  overflow: auto;
+}
+
+.bench-stage .figure {
+  margin: 0;
+}
+
+/* The explanatory notes fold into a bar that reads like a section header and
+   is collapsed by default. Opening it is allowed to extend the page. */
+.bench-notes {
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.bench-notes > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0.5rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  user-select: none;
+}
+
+.bench-notes > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bench-notes > summary::marker {
+  content: "";
+}
+
+.bench-notes > summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  background: var(--lime);
+  color: var(--ink-on-lime);
+  border-radius: 2px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bench-notes[open] > summary::before {
+  content: "\2212"; /* minus sign */
+}
+
+.bench-notes[open] > summary {
+  margin-bottom: 0;
+}
+
+/* Compact three-up notes inside the folded panel. */
+.bench-notes .note-grid {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  gap: 0.75rem;
+}
+
+.bench-notes .note {
+  padding: 0.75rem 0.9rem;
+}
+
+.bench-notes .note h2,
+.bench-notes .note h3 {
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+}
+
+.bench-notes .note p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* The nested "Predict first" details sits apart from the notes. */
+.bench-notes .predict {
+  margin: 0 1rem 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--gold);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.bench-notes .predict > summary {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.bench-notes .predict[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+.bench-notes .predict p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.bench-notes .predict p:last-child {
+  margin-bottom: 0;
+}
+
+/* Prose callouts that live inside the folded notes (e.g. the network page's
+   overfitting walkthrough) keep the panel's rhythm. */
+.bench-notes .callout {
+  margin: 0 1rem 1rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.bench-notes .callout > :last-child {
+  margin-bottom: 0;
+}
+
+/* Compact the shared page chrome on simulation pages so the whole bench fits
+   one screen. Scoped with :has() (already used in this stylesheet). */
+body:has(.bench) main {
+  padding-bottom: 0.25rem;
+}
+
+body:has(.bench) .site-footer {
+  padding: 0.75rem 0 0.5rem;
+}
+
+/* On the one-screen simulation pages the three footer paragraphs run as a
+   single compact bar instead of a tall stacked column. Text is untouched. */
+body:has(.bench) .site-footer .wrap {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+}
+
+body:has(.bench) .site-footer p {
+  max-width: none;
+}
+
+/* --------------------------------------------------------------------------
+   Live playground (index landing page)
+   -------------------------------------------------------------------------- */
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 2.5rem;
+}
+
+@media (max-width: 839px) {
+  .play {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.play-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.play-card:hover,
+.play-card:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 3px 4px 0 rgba(21, 16, 32, 0.18);
+}
+
+.play-card:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--ink), 3px 4px 0 rgba(21, 16, 32, 0.18);
+}
+
+/* The canvas reserves its 8:5 box before any preview script runs, so the card
+   does not jump when drawing starts. Never a fixed pixel height. */
+.play-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  background: var(--surface);
+}
+
+.play-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.play-num {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.play-body h2 {
+  margin: 0;
+  padding-top: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.play-body h2::before {
+  content: none;
+}
+
+.play-body p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
    Reduced motion
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1048,6 +1473,14 @@ input[type="range"]:active::-moz-range-thumb {
     display: none !important;
   }
 
+  .bench-controls {
+    display: none !important;
+  }
+
+  .play-canvas {
+    display: none !important;
+  }
+
   .wrap {
     max-width: none;
     padding: 0;
@@ -1057,11 +1490,14 @@ input[type="range"]:active::-moz-range-thumb {
     padding-top: 0;
   }
 
-  .sim-layout {
+  .sim-layout,
+  .bench {
     display: block;
   }
 
   .sim-stage,
+  .bench-stage,
+  .bench-notes,
   .card,
   .note,
   .callout,
@@ -1070,9 +1506,17 @@ input[type="range"]:active::-moz-range-thumb {
     break-inside: avoid;
   }
 
+  /* Folded <details> content must be visible on paper even when closed. */
+  details[open],
+  details:not([open]) > *:not(summary) {
+    display: block !important;
+  }
+
   .card,
   .note,
-  .callout {
+  .callout,
+  .bench-stage,
+  .bench-notes {
     border-color: #cccccc;
   }
 

@@ -34,38 +34,38 @@
         <tbody>
           <tr>
             <td class="num">0:00</td>
-            <td>Open <span class="kbd">node.html</span>. Drag <span class="kbd">w₁</span>, <span class="kbd">w₂</span> and <span class="kbd">bias b</span> until the boundary lands where you want it.</td>
-            <td>This is arithmetic, not magic — a weighted sum, an activation and a decision, and I am just setting the slope and the offset by hand.</td>
+            <td>Open <span class="kbd">node.html</span> and drag the boundary line by hand — grab the middle to slide it, or either end to rotate it.</td>
+            <td>This is arithmetic, not magic — and the line is the hypothesis, so I am editing it with my finger.</td>
           </tr>
           <tr>
             <td class="num">0:45</td>
-            <td>Pick a point on the wrong side of the boundary, then nudge <span class="kbd">w₁</span> until the <span class="kbd">prediction</span> flips.</td>
-            <td>That single weight is the hypothesis, and when I adjust it I am editing the hypothesis.</td>
+            <td>Click empty canvas space to add a point of the class chosen in the <span class="kbd">Add</span> toolbar, or drag an existing point across the boundary.</td>
+            <td>The prediction changed because the evidence changed — not because the code did.</td>
           </tr>
           <tr>
             <td class="num">1:15</td>
             <td>Open <span class="kbd">learning.html</span> and press <span class="kbd">Train</span>.</td>
-            <td>Now I stop editing by hand, and <span class="kbd">loss</span> becomes the instrument reading — the number that tells me how wrong the hypothesis still is.</td>
+            <td>Now <span class="kbd">loss</span> is the instrument reading — the number that says how wrong the hypothesis still is.</td>
           </tr>
           <tr>
             <td class="num">1:45</td>
-            <td>Slide <span class="kbd">Learning rate</span> up towards 2.00 and press <span class="kbd">Train</span>; let it diverge, then bring it back down.</td>
-            <td>Push the step size too far and the experiment fails reproducibly — and that failure is information, not a glitch.</td>
+            <td>Push <span class="kbd">Learning rate</span> to <span class="kbd">1.50</span> and press <span class="kbd">Train</span>; let it fail, then bring it back down.</td>
+            <td>Push the step size too far and the experiment fails reproducibly — that failure is information, not a glitch.</td>
           </tr>
           <tr>
             <td class="num">2:30</td>
-            <td>Open <span class="kbd">xor.html</span>, set <span class="kbd">Model</span> to <span class="kbd">Single node</span>, press <span class="kbd">Train</span>, and let <span class="kbd">loss</span> plateau.</td>
-            <td>A single node cannot separate XOR, so this plateau is a falsification: the model class itself is wrong, not just the weights.</td>
+            <td>Open <span class="kbd">xor.html</span> and drag the single line by hand; watch <span class="kbd">best by hand</span> stop climbing near 74%.</td>
+            <td>A straight line has a ceiling on this task, and you can feel it — the number stops near 74%, not 100%.</td>
           </tr>
           <tr>
             <td class="num">3:15</td>
             <td>Set <span class="kbd">Model</span> to <span class="kbd">Hidden layer</span> and <span class="kbd">Hidden nodes</span> to 4, then press <span class="kbd">Train</span>.</td>
-            <td>I changed the model class, not the weights — the hidden layer gives the model the shape it needs, and the loss falls.</td>
+            <td>I changed the model class, not the weights — and it passes 95%.</td>
           </tr>
           <tr>
             <td class="num">4:00</td>
-            <td>Open <span class="kbd">network.html</span>, toggle <span class="kbd">Show test set</span>, press <span class="kbd">Train 50 steps</span> four to six times, and watch <span class="kbd">train loss</span> fall while <span class="kbd">test loss</span> climbs.</td>
-            <td>The held-out set is the control: by now <span class="kbd">train loss</span> sits near 0.32 while <span class="kbd">test loss</span> sits near 0.98, and the gap between the two numbers is the evidence the network is memorising rather than generalising.</td>
+            <td>Open <span class="kbd">network.html</span>, toggle <span class="kbd">Show test set</span>, press <span class="kbd">Train 50 steps</span> four to six times, and watch the two losses separate.</td>
+            <td>The held-out set is the control — the gap between <span class="kbd">train loss</span> and <span class="kbd">test loss</span> is memorising rather than generalising.</td>
           </tr>
           <tr>
             <td class="num">4:45</td>
@@ -75,12 +75,13 @@
         </tbody>
       </table>
     </div>
+    <p>On every page the explanatory notes sit behind the collapsed bar reading <span class="kbd">What you're seeing, and the science behind it</span> — if a panel member asks for the theory, open that bar rather than scrolling for it.</p>
   </section>
 
   <section>
     <h2>The ninety-second version</h2>
     <p>If you are cut short, keep the node and the XOR page and drop everything else. The exact clicks:</p>
-    <p><span class="kbd">node.html</span> › drag <span class="kbd">w₁</span>; <span class="kbd">xor.html</span> › <span class="kbd">Model</span> = <span class="kbd">Single node</span> › <span class="kbd">Train</span> › switch to <span class="kbd">Hidden layer</span> › <span class="kbd">Train</span>.</p>
+    <p><span class="kbd">node.html</span> › drag the boundary line by hand; <span class="kbd">xor.html</span> › drag the single line and watch <span class="kbd">best by hand</span> stop near 74% › <span class="kbd">Model</span> = <span class="kbd">Hidden layer</span> › <span class="kbd">Train</span>.</p>
     <p>Then say the thesis once, slowly: a node is a hypothesis, training is an experiment, and XOR is the result that proved the hypothesis wrong.</p>
   </section>
 

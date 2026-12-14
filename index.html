@@ -9,8 +9,27 @@
   <title>From one node to a network — ISNS DP Computer Science · A4 Machine Learning</title>
   <meta name="description" content="An interactive teaching sequence for IB DP Computer Science Theme A, topic A4 (Machine Learning): a model, a measurement, a testable claim — and a result that can prove the model wrong.">
   <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    /* Home-only hero compaction (vertical rhythm). Lives here so the shared
+       stylesheet stays untouched. Copy is unchanged; only spacing tightens. */
+    .home .page-head { padding: 1rem 0 0.2rem; }
+    .home .eyebrow { margin-bottom: 0.45rem; }
+    .home h1 { margin-bottom: 0.22em; font-size: clamp(2.1rem, 4vw, 3.2rem); }
+    .home .lede { margin: 0.25rem 0 0.75rem; font-size: 1.15rem; line-height: 1.42; }
+    .home .thesis { margin-bottom: 0.9rem; font-size: 0.96rem; line-height: 1.46; }
+    .home .play-intro {
+      margin: 0 0 0.3rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--gold);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 68ch;
+    }
+  </style>
 </head>
-<body>
+<body class="home">
   <header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html">The node</a><a href="learning.html">Learning</a><a href="xor.html">Falsification</a><a href="network.html">The network</a><a href="science.html">The science</a><a href="interview.html">Runbook</a></nav></div></header>
 
   <main>
@@ -23,29 +42,42 @@
 
       <p class="thesis">A computational node is the smallest unit of a model: a weighted sum of inputs plus a bias, passed through a nonlinearity. On its own it is a hypothesis about how inputs map to outputs. Training is the experiment that tests that hypothesis against data. The loss function is the instrument reading. Gradient descent is the method. Overfitting is a confound. And when a single node fails, the failure is informative — it tells you the model class was wrong, not that the data were noisy.</p>
 
-      <div class="sequence">
-        <article class="sequence-row">
-          <span class="sequence-num" aria-hidden="true">01</span>
-          <div class="sequence-body">
-            <h2 class="sequence-title"><a href="node.html">The node</a></h2>
-            <p class="sequence-copy">One weighted sum, one nonlinearity. Move the weights and watch a decision boundary appear. Nothing here is magic: it is arithmetic, and you can read every number.</p>
+      <p class="play-intro">All four run on this page. Open one to take hold of it.</p>
+
+      <section class="play" aria-label="Live previews of the four simulations">
+        <a class="play-card" href="node.html">
+          <canvas class="play-canvas" id="play-node" width="480" height="300" aria-hidden="true"></canvas>
+          <div class="play-body">
+            <p class="play-num">01</p>
+            <h2>The node</h2>
+            <p>One weighted sum, one nonlinearity. Move the weights and watch a decision boundary appear. Nothing here is magic: it is arithmetic, and you can read every number.</p>
           </div>
-        </article>
-        <article class="sequence-row">
-          <span class="sequence-num" aria-hidden="true">02</span>
-          <div class="sequence-body">
-            <h2 class="sequence-title"><a href="learning.html">The experiment</a></h2>
-            <p class="sequence-copy">Train the node on data by gradient descent. The loss curve is your measurement. Push the learning rate too far and the experiment fails in a way you can reproduce.</p>
+        </a>
+        <a class="play-card" href="learning.html">
+          <canvas class="play-canvas" id="play-learning" width="480" height="300" aria-hidden="true"></canvas>
+          <div class="play-body">
+            <p class="play-num">02</p>
+            <h2>The experiment</h2>
+            <p>Train the node on data by gradient descent. The loss curve is your measurement. Push the learning rate too far and the experiment fails in a way you can reproduce.</p>
           </div>
-        </article>
-        <article class="sequence-row">
-          <span class="sequence-num" aria-hidden="true">03</span>
-          <div class="sequence-body">
-            <h2 class="sequence-title"><a href="xor.html">The falsification</a></h2>
-            <p class="sequence-copy">XOR is a claim a single node cannot satisfy. Watch it plateau, then add a hidden layer and watch the revised model succeed.</p>
+        </a>
+        <a class="play-card" href="xor.html">
+          <canvas class="play-canvas" id="play-xor" width="480" height="300" aria-hidden="true"></canvas>
+          <div class="play-body">
+            <p class="play-num">03</p>
+            <h2>The falsification</h2>
+            <p>XOR is a claim a single node cannot satisfy. Watch it plateau, then add a hidden layer and watch the revised model succeed.</p>
           </div>
-        </article>
-      </div>
+        </a>
+        <a class="play-card" href="network.html">
+          <canvas class="play-canvas" id="play-network" width="480" height="300" aria-hidden="true"></canvas>
+          <div class="play-body">
+            <p class="play-num">04</p>
+            <h2>The network</h2>
+            <p>A small network stepped forward one example at a time, with a held-out set as the control.</p>
+          </div>
+        </a>
+      </section>
 
       <p class="pointer">Want the five-minute version? <a href="interview.html">The runbook gives the click order, the words to say, and the questions to expect.</a></p>
 
@@ -54,5 +86,8 @@
   </main>
 
   <footer class="site-footer"><div class="wrap"><p>Topic references follow the IB Diploma Programme Computer Science guide (first assessment 2027), Theme A — Concepts of computer science, topic A4 Machine Learning. Always check the current published guide for the authoritative wording and assessment requirements.</p><p>This is a teaching artefact built for a live demonstration. It is not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
+
+  <script src="assets/js/mlkit.js"></script>
+  <script src="assets/js/play.js"></script>
 </body>
 </html>

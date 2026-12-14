@@ -9,26 +9,80 @@
   <title>The computational node — From one node to a network</title>
   <meta name="description" content="One computational node is pure arithmetic: a weighted sum plus a bias passed through a nonlinearity. Every number is inspectable, and every weight is yours to change.">
   <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    /* Page-scoped styles for the node simulation. The contracted .bench-*
+       layout and the .bench-toolbar live in site.css; this block only adds the
+       pieces unique to this page (the direct-manipulation affordances). */
+    #node-canvas {
+      /* Slightly shorter than the generic .bench-stage canvas so this page's
+         single-plot bench fits one 1440x900 screen without scrolling. */
+      height: min(41vh, 360px);
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #node-canvas:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: var(--radius);
+    }
+
+    /* Activation curve lives inside the folded notes panel. */
+    #node-act-canvas {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      aspect-ratio: 8 / 5;
+      margin: 0.25rem 1rem 0.25rem;
+    }
+
+    /* Page-scoped chrome tightening so the whole bench fits 1440x900 with no
+       vertical scroll (site.css provides the shared .bench-* layout). */
+    body.sim-node main {
+      padding-bottom: 0.5rem;
+    }
+
+    body.sim-node .site-footer {
+      padding: 0.55rem 0 0.8rem;
+    }
+
+    /* With the add-class toggle and remove-point action moved onto the canvas
+       toolbar, the sidebar is short enough to drop the in-panel scrollbar. */
+    body.sim-node .bench-controls {
+      gap: 0.65rem;
+    }
+  </style>
 </head>
-<body>
+<body class="sim-node">
   <header class="site-header"><div class="wrap"><a class="brand" href="index.html">From one node to a network</a><nav class="site-nav" aria-label="Sections"><a href="node.html" aria-current="page">The node</a><a href="learning.html">Learning</a><a href="xor.html">Falsification</a><a href="network.html">The network</a><a href="science.html">The science</a><a href="interview.html">Runbook</a></nav></div></header>
 
   <main>
     <div class="wrap">
-      <header class="page-head">
+      <header class="page-head page-head--compact">
         <p class="eyebrow">Simulation 1 of 4</p>
         <h1>The computational node</h1>
         <p class="lede">A node is nothing but arithmetic: a weighted sum of its inputs, plus a bias, passed through a nonlinearity. Every number is on screen — and every number is yours to change.</p>
       </header>
 
-      <div class="sim-layout">
-        <div class="sim-stage">
-          <canvas id="node-canvas" style="display:block;width:100%;height:400px;" aria-label="Scatter plot of two clusters with the node's decision boundary"></canvas>
+      <div class="bench">
+        <div class="bench-stage">
+          <figure class="figure">
+            <canvas id="node-canvas" role="application" tabindex="0" aria-label="Decision boundary plot. Drag the line to rotate or translate it; drag a point to move it; click empty space to add a point. Arrow keys adjust the selected handle."></canvas>
+          </figure>
+          <div class="bench-toolbar" role="group" aria-label="Canvas tools">
+            <div class="seg-toggle" role="radiogroup" aria-label="Class for new points">
+              <button type="button" class="seg is-on" data-class="0" role="radio" aria-checked="true">Add: class A</button>
+              <button type="button" class="seg" data-class="1" role="radio" aria-checked="false">Add: class B</button>
+            </div>
+            <button type="button" class="btn btn-ghost" id="node-remove-point">Remove last point</button>
+            <span class="control-value" id="node-drag-hint">Drag the line · drag a dot · click to add</span>
+          </div>
           <p class="sr-only" id="node-point-source">Reading the class-1 centroid as the probe point.</p>
           <div class="readout" id="node-readout" aria-live="polite" aria-atomic="true"></div>
         </div>
 
-        <div class="sim-controls">
+        <aside class="bench-controls">
           <div class="control">
             <label for="node-w1">w₁</label>
             <input type="range" id="node-w1" min="-2" max="2" step="0.01" value="0.80">
@@ -60,33 +114,34 @@
           <div class="control">
             <button type="button" class="btn btn-primary" id="node-reset">Reset weights</button>
           </div>
-        </div>
+        </aside>
       </div>
 
-      <figure class="figure">
-        <canvas id="node-act-canvas" style="display:block;width:240px;height:150px;" aria-label="Curve of the selected activation function with the current z marked"></canvas>
-        <figcaption>The <span id="node-act-name">sigmoid</span> is the node's only nonlinear part — the decision curve bends only because of it. The plot shows that bend (a against z) with the current z marked; the straight boundary on the stage is simply the set of points where z = 0.</figcaption>
-      </figure>
-
-      <div class="note-grid">
-        <div class="note">
-          <h2>What you're seeing</h2>
-          <p>The decision boundary is the set of points where z = 0 — for the sigmoid (and the step) that is exactly where the output crosses its 0.5 decision threshold. Changing a weight rotates the line; changing the bias translates it. Drag the sliders and watch the line obey.</p>
+      <details class="bench-notes">
+        <summary>What you're seeing, and the science behind it</summary>
+        <div class="note-grid">
+          <div class="note">
+            <h2>What you're seeing</h2>
+            <p>The decision boundary is the set of points where z = 0 — for the sigmoid (and the step) that is exactly where the output crosses its 0.5 decision threshold. Changing a weight rotates the line; changing the bias translates it. Drag the sliders and watch the line obey.</p>
+          </div>
+          <div class="note">
+            <h2>The science</h2>
+            <p>These three numbers — w₁, w₂ and b — are a complete hypothesis about how to classify this data. State it before you test it: which side of the line will each blob fall on? Then move the sliders and read the prediction back.</p>
+          </div>
+          <div class="note">
+            <h2>Try this</h2>
+            <p>Set <span class="kbd">Activation</span> to <span class="kbd">Step</span> and note the boundary is unchanged — the step flips at the same z = 0. Then set w₁, w₂ and b all to 0: z is 0 everywhere, so every point gets the same output and predicts the same class. The node has gone blind to its inputs.</p>
+          </div>
         </div>
-        <div class="note">
-          <h2>The science</h2>
-          <p>These three numbers — w₁, w₂ and b — are a complete hypothesis about how to classify this data. State it before you test it: which side of the line will each blob fall on? Then move the sliders and read the prediction back.</p>
-        </div>
-        <div class="note">
-          <h2>Try this</h2>
-          <p>Set <span class="kbd">Activation</span> to <span class="kbd">Step</span> and note the boundary is unchanged — the step flips at the same z = 0. Then set w₁, w₂ and b all to 0: z is 0 everywhere, so every point gets the same output and predicts the same class. The node has gone blind to its inputs.</p>
-        </div>
-      </div>
-
-      <details>
-        <summary>Predict first</summary>
-        <p><strong>If you double w₁ and leave everything else alone, what happens to the boundary?</strong></p>
-        <p>It rotates rather than slides. The pair (w₁, w₂) sets the boundary's direction, and doubling one of them changes that direction, so the line swings. When b = 0 the boundary passes through the origin, so it pivots about the origin; when b ≠ 0 it pivots about the point (0, −b/w₂) where the old and new lines cross — and the boundary's distance from the origin changes at the same time.</p>
+        <figure class="figure">
+          <canvas id="node-act-canvas" aria-label="Curve of the selected activation function with the current z marked"></canvas>
+          <figcaption>The <span id="node-act-name">sigmoid</span> is the node's only nonlinear part — the decision curve bends only because of it. The plot shows that bend (a against z) with the current z marked; the straight boundary on the stage is simply the set of points where z = 0.</figcaption>
+        </figure>
+        <details class="predict">
+          <summary>Predict first</summary>
+          <p><strong>If you double w₁ and leave everything else alone, what happens to the boundary?</strong></p>
+          <p>It rotates rather than slides. The pair (w₁, w₂) sets the boundary's direction, and doubling one of them changes that direction, so the line swings. When b = 0 the boundary passes through the origin, so it pivots about the origin; when b ≠ 0 it pivots about the point (0, −b/w₂) where the old and new lines cross — and the boundary's distance from the origin changes at the same time.</p>
+        </details>
       </details>
     </div>
   </main>
@@ -94,6 +149,7 @@
   <footer class="site-footer"><div class="wrap"><p>Topic references follow the IB Diploma Programme Computer Science guide (first assessment 2027), Theme A — Concepts of computer science, topic A4 Machine Learning. Always check the current published guide for the authoritative wording and assessment requirements.</p><p>This is a teaching artefact built for a live demonstration. It is not original research.</p><p><a href="print.html">Print one-pager</a></p></div></footer>
 
   <script src="assets/js/mlkit.js"></script>
+  <script src="assets/js/interact.js"></script>
   <script src="assets/js/sim-node.js"></script>
 </body>
 </html>

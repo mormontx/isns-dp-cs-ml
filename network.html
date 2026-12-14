@@ -10,11 +10,8 @@
   <meta name="description" content="The network as a graph of weighted edges, a step-by-step forward pass where every z and a is inspectable, and a held-out test set as the control against overfitting.">
   <link rel="stylesheet" href="assets/css/site.css">
   <style>
-    .sim-stage canvas { display: block; width: 100%; }
-    #net-diagram { height: 430px; }
-    #net-boundary { height: 300px; margin-top: 1rem; }
-    .sim-stage .table { margin-bottom: 0; }
-    .sim-stage .table th { white-space: nowrap; }
+    .bench-stage .table { margin-bottom: 0; }
+    .bench-stage .table th { white-space: nowrap; }
     .controls-actions { display: flex; flex-direction: column; gap: 0.6rem; }
   </style>
 </head>
@@ -23,16 +20,18 @@
 
   <main>
     <div class="wrap">
-      <header class="page-head">
+      <header class="page-head page-head--compact">
         <p class="eyebrow">Simulation 4 of 4</p>
         <h1>A network, and a control</h1>
         <p class="lede">Two layers of nodes, connected by edges that <em>are</em> the weights. Step one example through it and read every <span class="kbd">z</span> and <span class="kbd">a</span>. Then train — and watch the held-out test loss, the control, catch the model when it starts fitting noise instead of pattern.</p>
       </header>
 
-      <div class="sim-layout">
-        <div class="sim-stage">
-          <canvas id="net-diagram" aria-label="Diagram of the network: two input nodes, eight hidden nodes, and one output node, with edges showing the weights"></canvas>
-          <canvas id="net-boundary" aria-label="Decision boundary over the training points, with held-out test points shown hollow"></canvas>
+      <div class="bench">
+        <div class="bench-stage">
+          <div class="bench-stage-row">
+            <canvas id="net-diagram" aria-label="Diagram of the network: two input nodes, eight hidden nodes, and one output node, with edges showing the weights"></canvas>
+            <canvas id="net-boundary" aria-label="Decision boundary over the training points, with held-out test points shown hollow"></canvas>
+          </div>
           <div class="table-wrap">
             <table class="table" id="net-nodes-table">
               <thead>
@@ -47,7 +46,7 @@
           </div>
         </div>
 
-        <div class="sim-controls">
+        <aside class="bench-controls">
           <div class="controls-actions">
             <button class="btn btn-primary" id="net-step" type="button">Step forward</button>
             <button class="btn" id="net-train" type="button">Train 1 step</button>
@@ -67,32 +66,33 @@
 
           <div class="readout" id="net-loss" aria-live="polite"></div>
           <p class="control-value" id="net-step-value"></p>
+        </aside>
+      </div>
 
-          <div class="callout">
-            <p>Press <span class="kbd">Train 50 steps</span> four to six times (each press is 50 steps) and watch <span class="kbd">train loss</span> keep falling while <span class="kbd">test loss</span> climbs. A correct run reads about <span class="kbd">train ≈ 0.33</span> and <span class="kbd">test ≈ 0.92</span> after six presses, and keeps widening to <span class="kbd">train ≈ 0.32</span> / <span class="kbd">test ≈ 0.98</span> with the gap peaking near step 390. Diverging losses are overfitting: the model is memorising the training points, and the withheld set catches it.</p>
+      <details class="bench-notes">
+        <summary>What you're seeing, and the science behind it</summary>
+        <div class="note-grid">
+          <div class="note">
+            <h3>What you're seeing</h3>
+            <p>Two layers of nodes, each doing a weighted sum and a nonlinearity; the edges are the weights, and they are the only thing training changes.</p>
+          </div>
+          <div class="note">
+            <h3>The science</h3>
+            <p>The test set is the control: it was withheld before training began, so a falling train loss with a rising test loss is evidence the model is fitting noise — a confound, identified by experimental design rather than by intuition.</p>
+          </div>
+          <div class="note">
+            <h3>Try this</h3>
+            <p>Reset, train 40 steps and record both losses; then explain why a low training loss alone would be a misleading conclusion.</p>
           </div>
         </div>
-      </div>
-
-      <div class="note-grid">
-        <div class="note">
-          <h3>What you're seeing</h3>
-          <p>Two layers of nodes, each doing a weighted sum and a nonlinearity; the edges are the weights, and they are the only thing training changes.</p>
+        <div class="callout">
+          <p>Press <span class="kbd">Train 50 steps</span> four to six times (each press is 50 steps) and watch <span class="kbd">train loss</span> keep falling while <span class="kbd">test loss</span> climbs. A correct run reads about <span class="kbd">train ≈ 0.33</span> and <span class="kbd">test ≈ 0.92</span> after six presses, and keeps widening to <span class="kbd">train ≈ 0.32</span> / <span class="kbd">test ≈ 0.98</span> with the gap peaking near step 390. Diverging losses are overfitting: the model is memorising the training points, and the withheld set catches it.</p>
         </div>
-        <div class="note">
-          <h3>The science</h3>
-          <p>The test set is the control: it was withheld before training began, so a falling train loss with a rising test loss is evidence the model is fitting noise — a confound, identified by experimental design rather than by intuition.</p>
-        </div>
-        <div class="note">
-          <h3>Try this</h3>
-          <p>Reset, train 40 steps and record both losses; then explain why a low training loss alone would be a misleading conclusion.</p>
-        </div>
-      </div>
-
-      <details class="callout">
-        <summary>Predict first</summary>
-        <p><em>If train loss falls, is the model getting better?</em></p>
-        <p>Not necessarily. Train loss measures fit to the data the model has already seen, and it can fall while the model simply memorises noise. "Better" means better on data it has not seen — which is exactly what the test set measures. The test set is the control: it was withheld before training began, so its loss is the honest reading of generalisation. When train loss falls and test loss rises, the model is fitting the training set's accidents rather than its pattern, and a falling train loss alone would be a misleading conclusion.</p>
+        <details class="predict">
+          <summary>Predict first</summary>
+          <p><em>If train loss falls, is the model getting better?</em></p>
+          <p>Not necessarily. Train loss measures fit to the data the model has already seen, and it can fall while the model simply memorises noise. "Better" means better on data it has not seen — which is exactly what the test set measures. The test set is the control: it was withheld before training began, so its loss is the honest reading of generalisation. When train loss falls and test loss rises, the model is fitting the training set's accidents rather than its pattern, and a falling train loss alone would be a misleading conclusion.</p>
+        </details>
       </details>
     </div>
   </main>

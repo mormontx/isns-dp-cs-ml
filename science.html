@@ -22,8 +22,8 @@
 
   <section>
     <h2>A claim that forbids something</h2>
-    <p>A scientific statement earns its status by ruling something out. "All swans are white" is a claim only because a single black swan would finish it; "it might rain tomorrow" is not a claim, because no weather can refute it. A machine-learning model is at its most scientific when it, too, forbids something. A single node with a sigmoid output embodies a precise prohibition: it can draw only one straight boundary through its input space. If the classes can be separated by a straight line, it must find that line. If they cannot, it must fail — not slowly, not ambiguously, but by settling at a loss that refuses to fall below chance.</p>
-    <p>That is the entire purpose of <a href="xor.html">the XOR page</a>. XOR is not a curiosity wheeled out for its own sake; it is a deliberate falsification. The claim "a single node can separate any binary classification" forbids XOR from succeeding. XOR, as it happens, cannot be separated by a straight line. The claim is therefore false — and that is a <em>good</em> outcome. It arrives in about ninety seconds, read directly off a number on the screen, with no authority invoked and no room to argue. The student watches the model try, watches the loss plateau near chance, and reads the verdict straight off the instrument. A result that can defeat you is worth more than a result that can only agree with you.</p>
+    <p>A scientific statement earns its status by ruling something out. "All swans are white" is a claim only because a single black swan would finish it; "it might rain tomorrow" is not a claim, because no weather can refute it. A machine-learning model is at its most scientific when it, too, forbids something. A single node with a sigmoid output embodies a precise prohibition: it can draw only one straight boundary through its input space. If the classes can be separated by a straight line, it must find that line. If they cannot, it must fail — not slowly, not ambiguously, but by leaving part of the data beyond any straight line: about 74% accuracy is the best a straight line can reach on the XOR data, and training from this initialisation settles lower still, at 50%, because the class prior is a stationary point for a single node on balanced XOR.</p>
+    <p>That is the entire purpose of <a href="xor.html">the XOR page</a>. XOR is not a curiosity wheeled out for its own sake; it is a deliberate falsification. The claim "a single node can separate any binary classification" forbids XOR from succeeding. XOR, as it happens, cannot be separated by a straight line. The claim is therefore false — and that is a <em>good</em> outcome. It arrives in about ninety seconds, read directly off a number on the screen, with no authority invoked and no room to argue. The student drags the line to its 74% ceiling, watches training settle at 50%, and reads both verdicts straight off the instrument. A result that can defeat you is worth more than a result that can only agree with you.</p>
   </section>
 
   <section>
@@ -61,7 +61,7 @@
           <tr>
             <th scope="row">Discrepancy</th>
             <td>Run the same node on XOR</td>
-            <td>Loss plateaus near chance and will not fall</td>
+            <td>Hand-drag tops out near 74% accuracy; training settles at 50%</td>
             <td>A whole model class has been falsified, not a particular set of weights</td>
           </tr>
           <tr>
